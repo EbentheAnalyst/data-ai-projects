@@ -1,0 +1,1194 @@
+{
+ "date": "2026-12-23",
+ "tool": "Switch 0.2.0 (Lakebridge 0.17.0)",
+ "model": "databricks-gpt-oss-120b",
+ "conversion_log": [
+  {
+   "time": "18:46:23",
+   "what": "Switch starts with 46 programs"
+  },
+  {
+   "time": "18:59:24",
+   "what": "The first converted programs are saved"
+  },
+  {
+   "time": "19:03:36",
+   "what": "The last ones are saved. The model has used 208,141 tokens"
+  },
+  {
+   "time": "19:06:50",
+   "what": "44 programs are ready as notebooks"
+  },
+  {
+   "time": "19:08:34",
+   "what": "The other two are sent again"
+  },
+  {
+   "time": "19:11:48",
+   "what": "Both are converted"
+  }
+ ],
+ "sales_table_history": [
+  {
+   "version": 3,
+   "time": "18:25:31",
+   "operation": "WRITE",
+   "rows": 228265
+  },
+  {
+   "version": 4,
+   "time": "19:39:37",
+   "operation": "DELETE",
+   "rows": 530
+  },
+  {
+   "version": 5,
+   "time": "19:39:38",
+   "operation": "WRITE",
+   "rows": 530
+  },
+  {
+   "version": 6,
+   "time": "19:40:02",
+   "operation": "RESTORE",
+   "rows": null
+  },
+  {
+   "version": 7,
+   "time": "19:49:13",
+   "operation": "DELETE",
+   "rows": 530
+  },
+  {
+   "version": 8,
+   "time": "19:49:15",
+   "operation": "WRITE",
+   "rows": 530
+  },
+  {
+   "version": 9,
+   "time": "19:49:40",
+   "operation": "RESTORE",
+   "rows": null
+  }
+ ],
+ "undo_test": {
+  "reporting_Integration_MigrateStagedCityData": {
+   "failed_as_planned": true,
+   "error": "line 142: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "City": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "City": 3,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedCustomerData": {
+   "failed_as_planned": true,
+   "error": "line 126: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Customer": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Customer": 4,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedEmployeeData": {
+   "failed_as_planned": true,
+   "error": "line 127: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Employee": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Employee": 3,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedMovementData": {
+   "failed_as_planned": true,
+   "error": "line 160: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Movement": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Movement": 2,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedOrderData": {
+   "failed_as_planned": true,
+   "error": "line 193: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Order": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Order": 3,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedPaymentMethodData": {
+   "failed_as_planned": true,
+   "error": "line 124: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Payment_Method": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Payment_Method": 4,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedPurchaseData": {
+   "failed_as_planned": true,
+   "error": "line 166: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Purchase": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Purchase": 3,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedSaleData": {
+   "failed_as_planned": true,
+   "error": "line 193: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Sale": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Sale": 3,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedStockHoldingData": {
+   "failed_as_planned": true,
+   "error": "line 115: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Stock_Holding": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Stock_Holding": 3,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedStockItemData": {
+   "failed_as_planned": true,
+   "error": "line 179: AnalysisException: [DELTA_MERGE_UNRESOLVED_EXPRESSION] Cannot resolve target.`No Such Column` in UPDATE clause",
+   "rows_left_behind": {
+    "Stock_Item": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Stock_Item": 4,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedSupplierData": {
+   "failed_as_planned": true,
+   "error": "line 128: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Supplier": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Supplier": 4,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedTransactionData": {
+   "failed_as_planned": true,
+   "error": "line 145: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Transaction": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Transaction": 2,
+    "Lineage": 2
+   }
+  },
+  "reporting_Integration_MigrateStagedTransactionTypeData": {
+   "failed_as_planned": true,
+   "error": "line 131: AnalysisException: [DELTA_MERGE_UNRESOLVED_EXPRESSION] Cannot resolve target.`No Such Column` in UPDATE clause",
+   "rows_left_behind": {
+    "Transaction_Type": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Transaction_Type": 4,
+    "Lineage": 2
+   }
+  }
+ },
+ "programs": [
+  {
+   "name": "reporting_Integration_GenerateDateDimensionColumns",
+   "title": "Calendar details for one date",
+   "what": "Works out the month, fiscal year and week for a date.",
+   "kind": "fix",
+   "how": "It gave the name of the weekday where the original gives the day of the month. One line to correct.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "In the original, DATENAME(day) is the day of the month as text, not the weekday"
+    },
+    {
+     "kind": "small fix",
+     "why": "Comment for the line below"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_GetLastETLCutoffTime",
+   "title": "Last load time",
+   "what": "Tells the nightly load where the previous one stopped.",
+   "kind": "fix",
+   "how": "It asked for a table called ETL Cutoff. I had loaded it as ETL_Cutoff, because Databricks table names can’t have spaces. It also used a command that this kind of Databricks compute doesn’t offer.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "RDD calls aren't available on serverless compute"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_GetLineageKey",
+   "title": "Start a load record",
+   "what": "Opens a line in the log before each nightly load.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "reporting_Integration_PopulateDateDimensionForYear",
+   "title": "Fill a calendar year",
+   "what": "Adds all 365 days of a year to the reporting calendar.",
+   "kind": "fix",
+   "how": "It couldn’t build the list of dates, and it forgot that this company’s fiscal year starts in November.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 120: ParseException: [PARSE_SYNTAX_ERROR] Syntax error at or near ','. SQLSTATE: 42601 (line 1, pos 48)\n\n== SQL ==\nexplode(sequence(Column<'make_date(2017, 1, 1)'>, Column<'make_date(2017, 12, 31",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "The default was a column expression instead of a year"
+    },
+    {
+     "kind": "small fix",
+     "why": "The converted program couldn't build the list of dates, and its fallback dropped the November start of the fiscal year"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedCityData",
+   "title": "Load cities",
+   "what": "Closes the old version of each city and adds the new one.",
+   "kind": "fix",
+   "how": "It asked for a table called ETL Cutoff. I had loaded it as ETL_Cutoff, because Databricks table names can’t have spaces. It also had to name the columns it fills.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 93: AnalysisException: [DELTA_INSERT_COLUMN_ARITY_MISMATCH] Cannot write to 'wideworldimportersdw.dimension.city', not enough data columns; target table has 14 column(s) but the inserted data has",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "With backticks around schema and table together, the undo step looked for a table that doesn't exist and did nothing"
+    },
+    {
+     "kind": "small fix",
+     "why": "Name the columns, so that the table fills its numbered key"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedCustomerData",
+   "title": "Load customers",
+   "what": "Closes the old version of each customer and adds the new one.",
+   "kind": "fix",
+   "how": "It asked for a table called ETL Cutoff. I had loaded it as ETL_Cutoff, because Databricks table names can’t have spaces.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 126: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Integration`.`ETL Cutoff` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`syste",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedEmployeeData",
+   "title": "Load employees",
+   "what": "Closes the old version of each employee and adds the new one.",
+   "kind": "fix",
+   "how": "It asked for a table called ETL Cutoff. I had loaded it as ETL_Cutoff, because Databricks table names can’t have spaces.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 127: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Integration`.`ETL Cutoff` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`syste",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedMovementData",
+   "title": "Load stock movements",
+   "what": "Matches each stock movement to its product, customer and supplier, then loads it.",
+   "kind": "fix",
+   "how": "The original has a misspelled column, “Last Modifed When.” The AI corrected the spelling, so the column could no longer be found.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 178: NameError: name 'lineage_restore_ts' is not defined",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "The original column name is misspelled, and the converter corrected it"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedOrderData",
+   "title": "Load orders",
+   "what": "Matches each order line to its city, customer, product and staff, then loads it.",
+   "kind": "fix",
+   "how": "One order has several lines. The new program matched them by order instead of by line.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 27: PySparkNotImplementedError: [RDD_NOT_SUPPORTED] Resilient Distributed Datasets (RDDs) are not available on Standard access mode or Serverless compute. Use the DataFrame API instead, or switch",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "RDD calls aren't available on serverless compute"
+    },
+    {
+     "kind": "small fix",
+     "why": "One order has several rows, so match each row on its own key"
+    },
+    {
+     "kind": "small fix",
+     "why": "The original takes the first match, not the last"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedPaymentMethodData",
+   "title": "Load payment methods",
+   "what": "Closes the old version of each payment method and adds the new one.",
+   "kind": "fix",
+   "how": "It asked for a table called Payment Method. I had loaded it as Payment_Method, because Databricks table names can’t have spaces. Its undo step had the same trouble.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 81: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Dimension`.`Payment Method` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`syst",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "With backticks around schema and table together, the undo step looked for a table that doesn't exist and did nothing"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedPurchaseData",
+   "title": "Load purchases",
+   "what": "Matches each purchase to its supplier and product, then loads it.",
+   "kind": "fix",
+   "how": "One purchase has several lines. The new program matched them by purchase instead of by line.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 56: PySparkNotImplementedError: [RDD_NOT_SUPPORTED] Resilient Distributed Datasets (RDDs) are not available on Standard access mode or Serverless compute. Use the DataFrame API instead, or switch",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "RDD calls aren't available on serverless compute"
+    },
+    {
+     "kind": "small fix",
+     "why": "With backticks around schema and table together, the undo step looked for a table that doesn't exist and did nothing"
+    },
+    {
+     "kind": "small fix",
+     "why": "One order has several rows, so match each row on its own key"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedSaleData",
+   "title": "Load sales",
+   "what": "Matches each sale to its city, customers, product and salesperson, then loads it.",
+   "kind": "fix",
+   "how": "Four of its five lookups were left out, with the comment “for brevity.” I put them back.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 85: UnsupportedOperationException: [DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE] Cannot perform Merge as multiple source rows matched and attempted to modify the same\ntarget row in the",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "Four of the five key lookups were left out, with the comment 'for brevity'"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedStockHoldingData",
+   "title": "Load stock levels",
+   "what": "Replaces yesterday’s stock levels with today’s.",
+   "kind": "fix",
+   "how": "Its undo step covered one of the four tables that change. Now it covers all four.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 53: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Dimension`.`Stock Item` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "The undo step covered one of the four tables that change"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedStockItemData",
+   "title": "Load products",
+   "what": "Closes the old version of each product and adds the new one.",
+   "kind": "fix",
+   "how": "It asked for a table called Stock Item. I had loaded it as Stock_Item, because Databricks table names can’t have spaces. Its undo step had the same trouble.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 92: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Dimension`.`Stock Item` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "With backticks around schema and table together, the undo step looked for a table that doesn't exist and did nothing"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedSupplierData",
+   "title": "Load suppliers",
+   "what": "Closes the old version of each supplier and adds the new one.",
+   "kind": "fix",
+   "how": "It asked for a table called ETL Cutoff. I had loaded it as ETL_Cutoff, because Databricks table names can’t have spaces.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 40: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Integration`.`ETL Cutoff` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedTransactionData",
+   "title": "Load payments",
+   "what": "Matches each payment to its customer, supplier and type, then loads it.",
+   "kind": "fix",
+   "how": "It looked for a column that doesn’t exist, and only at the newest version of each record.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 28: PySparkNotImplementedError: [RDD_NOT_SUPPORTED] Resilient Distributed Datasets (RDDs) are not available on Standard access mode or Serverless compute. Use the DataFrame API instead, or switch",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "RDD calls aren't available on serverless compute"
+    },
+    {
+     "kind": "small fix",
+     "why": "It matched on a column that doesn't exist, and looked only at the newest version of each record"
+    }
+   ]
+  },
+  {
+   "name": "reporting_Integration_MigrateStagedTransactionTypeData",
+   "title": "Load transaction types",
+   "what": "Closes the old version of each transaction type and adds the new one.",
+   "kind": "fix",
+   "how": "It asked for a table called Transaction Type. I had loaded it as Transaction_Type, because Databricks table names can’t have spaces. Its undo step had the same trouble.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 88: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Dimension`.`Transaction Type` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`sy",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Table names with a space were loaded with an underscore"
+    },
+    {
+     "kind": "small fix",
+     "why": "With backticks around schema and table together, the undo step looked for a table that doesn't exist and did nothing"
+    }
+   ]
+  },
+  {
+   "name": "sales_Application_DetermineCustomerAccess",
+   "title": "Who sees which customer",
+   "what": "Decides whether a salesperson may see a customer, by sales territory.",
+   "kind": "ask",
+   "how": "The new program let everyone in, and said so in a comment. Who belongs in each group is for the owner to say.",
+   "matched_untouched": false,
+   "matched_after_fixes": false,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "decision",
+     "why": "The converted function let everyone in and said so. Here admins see everything and each sales group sees its own territory; the website's shared login needs its own answer"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetCityUpdates",
+   "title": "Changed cities",
+   "what": "Finds every city that changed since the last load, as it was at that moment.",
+   "kind": "ask",
+   "how": "Do you need the history from before the move? I said yes, so it now reads the archive tables too.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 25: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI City ID, State Prov",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "A Delta table needs column mapping before its column names can hold spaces"
+    },
+    {
+     "kind": "decision",
+     "why": "Delta's own version history starts on the day the table was loaded, so the older history has to come from the archive tables. One pass also replaces one query per changed row"
+    },
+    {
+     "kind": "small fix",
+     "why": "withColumn takes the plain name, so the backticks made a second column; and the next row must start later"
+    },
+    {
+     "kind": "small fix",
+     "why": "Read the view"
+    },
+    {
+     "kind": "small fix",
+     "why": "The original really returns this column as geography, because of a missing comma. Keep the name that others may rely on"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetCustomerUpdates",
+   "title": "Changed customers",
+   "what": "Finds every customer that changed, as it was at that moment.",
+   "kind": "ask",
+   "how": "Do you need the history from before the move? I said yes. It also ended each old record a day too early.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 35: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI Customer ID, Bill T",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "A Delta table needs column mapping before its column names can hold spaces"
+    },
+    {
+     "kind": "decision",
+     "why": "Read the history the original kept in its archive tables"
+    },
+    {
+     "kind": "small fix",
+     "why": "Match each row on its own start date, not only on the customer"
+    },
+    {
+     "kind": "small fix",
+     "why": "The next row must start later; LEAD also returns a row with the same start"
+    },
+    {
+     "kind": "small fix",
+     "why": "The original ends a row when the next one starts, not a day before"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetEmployeeUpdates",
+   "title": "Changed employees",
+   "what": "Finds every employee record that changed since the last load.",
+   "kind": "fix",
+   "how": "It compared a yes/no column with a number, and two of its steps disagreed about column names.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 94: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsEmployee = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatible t",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Yes/no columns are BOOLEAN, so they can't be compared with 0"
+    },
+    {
+     "kind": "small fix",
+     "why": "The second write changed the column names of the table it was reading; a view does the same job"
+    },
+    {
+     "kind": "small fix",
+     "why": "The last step asks for the original column names"
+    },
+    {
+     "kind": "small fix",
+     "why": "Read the view"
+    },
+    {
+     "kind": "small fix",
+     "why": "The next row must start later; LEAD also returns a row with the same start"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetMovementUpdates",
+   "title": "New stock movements",
+   "what": "Finds the stock movements since the last load.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "sales_Integration_GetOrderUpdates",
+   "title": "New orders",
+   "what": "Finds the order lines that were added or changed since the last load.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "sales_Integration_GetPaymentMethodUpdates",
+   "title": "Changed payment methods",
+   "what": "Finds every payment method that changed, as it was at that moment.",
+   "kind": "ask",
+   "how": "Do you need the history from before the move? I said yes, so it now reads the archive tables too.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 43: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI Payment Method ID, ",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "A Delta table needs column mapping before its column names can hold spaces"
+    },
+    {
+     "kind": "decision",
+     "why": "Read the history the original kept in its archive tables"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetPurchaseUpdates",
+   "title": "New purchases",
+   "what": "Finds the purchases that were added or changed since the last load.",
+   "kind": "fix",
+   "how": "The rows were right, but two columns came back as “Ordered Outs” and “Received Outs” instead of “Outers.” The next program in the chain couldn’t find them.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Two columns came back with a shortened name, and the next program in the chain asks for the full one"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetSaleUpdates",
+   "title": "New sales",
+   "what": "Finds the invoice lines that were added or changed since the last load.",
+   "kind": "fix",
+   "how": "It compared a yes/no column with a number. It also corrected a misspelled column name, “Saleperson,” that other programs may rely on.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 92: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsChillerStock = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatib",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Yes/no columns are BOOLEAN, so they can't be compared with 0"
+    },
+    {
+     "kind": "small fix",
+     "why": "The original misspells this column, and the converter corrected it. Keep the name that others may rely on"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetStockHoldingUpdates",
+   "title": "Current stock levels",
+   "what": "Reads how much of each product is on hand.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "sales_Integration_GetStockItemUpdates",
+   "title": "Changed products",
+   "what": "Finds every product that changed, as it was at that moment.",
+   "kind": "ask",
+   "how": "The original fills the tax rate with the delivery time in days. The AI noticed. Keep that or correct it? I kept it, so that the test stays fair.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 38: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI Stock Item ID, Stoc",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "A Delta table needs column mapping before its column names can hold spaces"
+    },
+    {
+     "kind": "decision",
+     "why": "Keep the original's rule until its owner decides"
+    },
+    {
+     "kind": "decision",
+     "why": "Read the history the original kept in its archive tables"
+    },
+    {
+     "kind": "small fix",
+     "why": "withColumn takes the plain name, so the backticks made a second column"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetSupplierUpdates",
+   "title": "Changed suppliers",
+   "what": "Finds every supplier that changed, as it was at that moment.",
+   "kind": "ask",
+   "how": "Do you need the history from before the move? I said yes. One join also had to be written another way.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 130: AnalysisException: [UNSUPPORTED_SUBQUERY_EXPRESSION_CATEGORY.UNSUPPORTED_CORRELATED_SCALAR_SUBQUERY] Unsupported subquery expression: Correlated scalar subqueries can only be used in filters",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Spark doesn't allow this subquery in a join, and it left out the category"
+    },
+    {
+     "kind": "small fix",
+     "why": "The original keeps the supplier's own start date"
+    },
+    {
+     "kind": "decision",
+     "why": "Read the history the original kept in its archive tables"
+    },
+    {
+     "kind": "small fix",
+     "why": "The next row must start later; LEAD also returns a row with the same start"
+    },
+    {
+     "kind": "small fix",
+     "why": "Return the column names of the original"
+    },
+    {
+     "kind": "small fix",
+     "why": "Name the table for the line above"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetTransactionTypeUpdates",
+   "title": "Changed transaction types",
+   "what": "Finds every transaction type that changed, as it was at that moment.",
+   "kind": "ask",
+   "how": "The AI said that it used today’s values instead of the old ones. I chose the old ones.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 41: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI Transaction Type ID",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "The converted program used F and Window without importing them"
+    },
+    {
+     "kind": "small fix",
+     "why": "A Delta table needs column mapping before its column names can hold spaces"
+    },
+    {
+     "kind": "decision",
+     "why": "Read the history the original kept in its archive tables"
+    }
+   ]
+  },
+  {
+   "name": "sales_Integration_GetTransactionUpdates",
+   "title": "New payments",
+   "what": "Finds customer and supplier payments since the last load.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "sales_Website_ActivateWebsiteLogon",
+   "title": "Turn on a website login",
+   "what": "Gives a person a login name and a first password.",
+   "kind": "fix",
+   "how": "SQL Server scrambles a password in its own text format. The new program has to use the same one, or nobody can log in.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Yes/no columns are BOOLEAN, so they can't be compared with 0"
+    },
+    {
+     "kind": "small fix",
+     "why": "SQL Server hashes this text as UTF-16, and stores the bytes, not their hex text"
+    },
+    {
+     "kind": "small fix",
+     "why": "Count the rows that this update changed; the converted check also passed for a person who was already active"
+    },
+    {
+     "kind": "small fix",
+     "why": "A failed activation must end as a failure"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_CalculateCustomerPrice",
+   "title": "What a customer pays",
+   "what": "Applies the best deal a customer can get on a product.",
+   "kind": "fix",
+   "how": "It mixed two kinds of numbers and tripped over customers without a buying group. Now all 45 test prices match. Whether the rule is right is another question.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Money stays in exact decimals; mixing in floats stopped the program"
+    },
+    {
+     "kind": "small fix",
+     "why": "A customer without a buying group became the word None in the query"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_ChangePassword",
+   "title": "Change a password",
+   "what": "Checks the old password, then stores the new one.",
+   "kind": "fix",
+   "how": "SQL Server scrambles a password in its own text format. The new program has to use the same one, or nobody can log in.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 63: RuntimeError: Invalid Password Change",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "SQL Server hashes this text as UTF-16, and stores the bytes, not their hex text"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_Customers",
+   "title": "Customer list",
+   "what": "Shows the website’s list of customers with contacts and addresses.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "sales_Website_InsertCustomerOrders",
+   "title": "Take new orders",
+   "what": "Adds orders and their lines, with the price for each customer.",
+   "kind": "ask",
+   "how": "How should new orders be numbered? I continued from the highest number in use.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 62: ParseException: [PARSE_SYNTAX_ERROR] Syntax error at or near 'FOR'. SQLSTATE: 42601 (line 5, pos 15)\n\n== SQL ==\n\nCREATE OR REPLACE TEMP VIEW OrdersToGenerate AS\nSELECT\n    o.OrderReference,\n ",
+   "fixes": [
+    {
+     "kind": "decision",
+     "why": "Continue the numbers from the highest one in use; an identity column is the other choice"
+    },
+    {
+     "kind": "small fix",
+     "why": "The price function takes a date. It's now a Unity Catalog function, so every program and report shares one pricing rule"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_InvoiceCustomerOrders",
+   "title": "Raise invoices",
+   "what": "Turns picked orders into invoices, then updates stock and what customers owe.",
+   "kind": "ask",
+   "how": "How should invoices be numbered? I continued from the highest number in use. A check for orders already invoiced had also been lost.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 85: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsChillerStock = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatib",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Yes/no columns are BOOLEAN, so they can't be compared with 0"
+    },
+    {
+     "kind": "small fix",
+     "why": "The original also refuses orders that aren't picked or already have an invoice; this check was lost"
+    },
+    {
+     "kind": "small fix",
+     "why": "Name the columns; the converted inserts relied on their order"
+    },
+    {
+     "kind": "small fix",
+     "why": "Yes/no columns are BOOLEAN"
+    },
+    {
+     "kind": "small fix",
+     "why": "Same result as the original when an address line is empty"
+    },
+    {
+     "kind": "small fix",
+     "why": "The first delivery event was left out"
+    },
+    {
+     "kind": "small fix",
+     "why": "Name the columns; the converted inserts relied on their order and missed the numbered key"
+    },
+    {
+     "kind": "small fix",
+     "why": "A new invoice is still to be paid in full; the converted program left the balance empty"
+    },
+    {
+     "kind": "small fix",
+     "why": "The subquery uses the invoice number, so it needs LATERAL"
+    },
+    {
+     "kind": "decision",
+     "why": "Continue the numbers from the highest one in use; an identity column is the other choice"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_RecordColdRoomTemperatures",
+   "title": "Record cold room temperatures",
+   "what": "Stores the latest reading of each cold room sensor and keeps the old ones.",
+   "kind": "ask",
+   "how": "SQL Server kept every replaced reading by itself. Do you still want that? I said yes, and the program now saves them.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "A sensor can send several readings at once; the last one counts. The original warns about this in a comment"
+    },
+    {
+     "kind": "decision",
+     "why": "Keep the history of readings that SQL Server kept by itself"
+    },
+    {
+     "kind": "small fix",
+     "why": "The new reading is valid from now"
+    },
+    {
+     "kind": "small fix",
+     "why": "Fill the dates that SQL Server filled by itself"
+    },
+    {
+     "kind": "small fix",
+     "why": "A failed load must end as a failure"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_RecordVehicleTemperature",
+   "title": "Record truck temperatures",
+   "what": "Reads a message from a truck’s sensors and stores each temperature.",
+   "kind": "fix",
+   "how": "It used a command that this kind of Databricks compute doesn’t offer. The replacement keeps each message exactly as the truck sent it.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 50: Exception: FullSensorDataArray must be valid JSON data",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "The description of the JSON wasn't valid"
+    },
+    {
+     "kind": "small fix",
+     "why": "sparkContext isn't available on serverless compute. Cutting each reading out of the text also keeps it exactly as it arrived"
+    },
+    {
+     "kind": "small fix",
+     "why": "Read the field from the original text"
+    },
+    {
+     "kind": "small fix",
+     "why": "Keep the sensor's message exactly as it arrived"
+    },
+    {
+     "kind": "small fix",
+     "why": "Yes/no columns are BOOLEAN"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_SearchForCustomers",
+   "title": "Search customers",
+   "what": "Finds customers by a piece of their name or their contact’s name.",
+   "kind": "fix",
+   "how": "“Tailspin” found the customers and “tailspin” found nobody. SQL Server ignores capitals, and now this does too.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "SQL Server ignores capitals here"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_SearchForPeople",
+   "title": "Search people",
+   "what": "Finds staff, customers and suppliers by name.",
+   "kind": "fix",
+   "how": "It used a command that this kind of Databricks compute doesn’t offer. The new search is also a safer way to accept typed text.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 52: PySparkAttributeError: [JVM_ATTRIBUTE_NOT_SUPPORTED] Attribute `_jvm` is not available on Standard access mode or Serverless compute because it requires direct access to the Spark driver JVM.",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Yes/no columns are BOOLEAN, so they can't be compared with 0"
+    },
+    {
+     "kind": "small fix",
+     "why": "Java calls aren't available on serverless compute; a query parameter is also the safe way to pass typed text. SQL Server ignores capitals here"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_SearchForStockItems",
+   "title": "Search products",
+   "what": "Finds products by a piece of their description.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "sales_Website_SearchForStockItemsByTags",
+   "title": "Search products by tag",
+   "what": "Finds products by a tag such as Vintage.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "sales_Website_SearchForSuppliers",
+   "title": "Search suppliers",
+   "what": "Finds suppliers by a piece of their name or their contact’s name.",
+   "kind": "fix",
+   "how": "It cared about capitals, and SQL Server doesn’t. One word to correct.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "SQL Server ignores capitals here"
+    }
+   ]
+  },
+  {
+   "name": "sales_Website_Suppliers",
+   "title": "Supplier list",
+   "what": "Shows the website’s list of suppliers with contacts and addresses.",
+   "kind": "ok",
+   "how": "",
+   "matched_untouched": true,
+   "matched_after_fixes": true,
+   "first_error": "",
+   "fixes": []
+  },
+  {
+   "name": "sales_Website_VehicleTemperatures",
+   "title": "Truck temperature list",
+   "what": "Shows every reading, and unpacks the ones stored compressed.",
+   "kind": "fix",
+   "how": "It compared a yes/no column with a number, and it left compressed readings empty.",
+   "matched_untouched": false,
+   "matched_after_fixes": true,
+   "first_error": "line 21: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsCompressed = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatible",
+   "fixes": [
+    {
+     "kind": "small fix",
+     "why": "Yes/no columns are BOOLEAN, so they can't be compared with 0"
+    },
+    {
+     "kind": "small fix",
+     "why": "The converted view returned nothing for compressed readings. The sample has none, so only a separate check shows it"
+    }
+   ]
+  }
+ ]
+}

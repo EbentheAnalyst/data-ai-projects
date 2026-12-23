@@ -1,0 +1,1268 @@
+[
+ {
+  "part": "first",
+  "name": "reporting_Integration_GenerateDateDimensionColumns",
+  "result": [
+   {
+    "key": "GenerateDateDimensionColumns",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_GetLastETLCutoffTime",
+  "result": [
+   {
+    "key": "GetLastETLCutoffTime",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_GetLineageKey",
+  "result": [
+   {
+    "key": "GetLineageKey",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_PopulateDateDimensionForYear",
+  "result": [
+   {
+    "key": "PopulateDateDimensionForYear",
+    "same": false,
+    "error": "line 120: ParseException: [PARSE_SYNTAX_ERROR] Syntax error at or near ','. SQLSTATE: 42601 (line 1, pos 48)\n\n== SQL ==\nexplode(sequence(Column<'make_date(2017, 1, 1)'>, Column<'make_date(2017, 12, 31)'>, interval 1 day)) as Date\n------------------------------------------------^^^"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Application_DetermineCustomerAccess",
+  "result": [
+   {
+    "key": "DetermineCustomerAccess",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetCityUpdates",
+  "result": [
+   {
+    "key": "GetCityUpdates early",
+    "same": false,
+    "error": "line 25: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI City ID, State Province, Sales Territory, Latest Recorded Population, Valid From, Valid To.\nPlease use other characters"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetCustomerUpdates",
+  "result": [
+   {
+    "key": "GetCustomerUpdates all",
+    "same": false,
+    "error": "line 35: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI Customer ID, Bill To Customer, Buying Group, Primary Contact, Postal Code, Valid From, Valid To.\nPlease use other chara"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetEmployeeUpdates",
+  "result": [
+   {
+    "key": "GetEmployeeUpdates week",
+    "same": false,
+    "error": "line 94: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsEmployee = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatible types (\"BOOLEAN\" and \"INT\"). SQLSTATE: 42K09;\n'Sort ['ValidFrom ASC NULLS FIRST, 'WWI_Employee_ID ASC"
+   },
+   {
+    "key": "GetEmployeeUpdates early",
+    "same": false,
+    "error": "line 94: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsEmployee = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatible types (\"BOOLEAN\" and \"INT\"). SQLSTATE: 42K09;\n'Sort ['ValidFrom ASC NULLS FIRST, 'WWI_Employee_ID ASC"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetMovementUpdates",
+  "result": [
+   {
+    "key": "GetMovementUpdates week",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "GetMovementUpdates early",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetOrderUpdates",
+  "result": [
+   {
+    "key": "GetOrderUpdates week",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "GetOrderUpdates early",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetPaymentMethodUpdates",
+  "result": [
+   {
+    "key": "GetPaymentMethodUpdates all",
+    "same": false,
+    "error": "line 43: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI Payment Method ID, Payment Method, Valid From, Valid To.\nPlease use other characters and try again.\nAlternatively, enab"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetPurchaseUpdates",
+  "result": [
+   {
+    "key": "GetPurchaseUpdates week",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "GetPurchaseUpdates early",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "column names",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetSaleUpdates",
+  "result": [
+   {
+    "key": "GetSaleUpdates week",
+    "same": false,
+    "error": "line 92: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsChillerStock = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatible types (\"BOOLEAN\" and \"INT\"). SQLSTATE: 42K09; line 15 pos 14;\n'Sort ['i.InvoiceID ASC NULLS FIRST"
+   },
+   {
+    "key": "GetSaleUpdates early",
+    "same": false,
+    "error": "line 92: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsChillerStock = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatible types (\"BOOLEAN\" and \"INT\"). SQLSTATE: 42K09; line 15 pos 14;\n'Sort ['i.InvoiceID ASC NULLS FIRST"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetStockHoldingUpdates",
+  "result": [
+   {
+    "key": "GetStockHoldingUpdates",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetSupplierUpdates",
+  "result": [
+   {
+    "key": "GetSupplierUpdates all",
+    "same": false,
+    "error": "line 130: AnalysisException: [UNSUPPORTED_SUBQUERY_EXPRESSION_CATEGORY.UNSUPPORTED_CORRELATED_SCALAR_SUBQUERY] Unsupported subquery expression: Correlated scalar subqueries can only be used in filters, aggregations, projections, and UPDATE/MERGE/DELETE commands:\nJoin Inner, (SupplierID#457121L = sca"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetTransactionUpdates",
+  "result": [
+   {
+    "key": "GetTransactionUpdates week",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "GetTransactionUpdates early",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_ActivateWebsiteLogon",
+  "result": [
+   {
+    "key": "ActivateWebsiteLogon",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_CalculateCustomerPrice",
+  "result": [
+   {
+    "key": "CalculateCustomerPrice",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_ChangePassword",
+  "result": [
+   {
+    "key": "ChangePassword",
+    "same": false,
+    "error": "line 63: RuntimeError: Invalid Password Change"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_Customers",
+  "result": [
+   {
+    "key": "Customers",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_InvoiceCustomerOrders",
+  "result": [
+   {
+    "key": "InvoiceCustomerOrders",
+    "same": false,
+    "error": "line 85: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsChillerStock = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatible types (\"BOOLEAN\" and \"INT\"). SQLSTATE: 42K09; line 6 pos 39;\n'Project ['seq.OrderID, 'seq.Invoice"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_RecordColdRoomTemperatures",
+  "result": [
+   {
+    "key": "RecordColdRoomTemperatures",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_RecordVehicleTemperature",
+  "result": [
+   {
+    "key": "RecordVehicleTemperature",
+    "same": false,
+    "error": "line 50: Exception: FullSensorDataArray must be valid JSON data"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_SearchForCustomers",
+  "result": [
+   {
+    "key": "SearchForCustomers Tailspin",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "SearchForCustomers tailspin",
+    "same": false,
+    "error": ""
+   },
+   {
+    "key": "SearchForCustomers zzzz",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_SearchForPeople",
+  "result": [
+   {
+    "key": "SearchForPeople Kayla",
+    "same": false,
+    "error": "line 52: PySparkAttributeError: [JVM_ATTRIBUTE_NOT_SUPPORTED] Attribute `_jvm` is not available on Standard access mode or Serverless compute because it requires direct access to the Spark driver JVM. Switch to Dedicated access mode to use it."
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_SearchForStockItems",
+  "result": [
+   {
+    "key": "SearchForStockItems USB",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_SearchForStockItemsByTags",
+  "result": [
+   {
+    "key": "SearchForStockItemsByTags Vintage",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_SearchForSuppliers",
+  "result": [
+   {
+    "key": "SearchForSuppliers con",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_Suppliers",
+  "result": [
+   {
+    "key": "Suppliers",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetStockItemUpdates",
+  "result": [
+   {
+    "key": "GetStockItemUpdates week",
+    "same": false,
+    "error": "line 38: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI Stock Item ID, Stock Item, Selling Package, Buying Package, Lead Time Days, Quantity Per Outer, Is Chiller Stock, Tax R"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Integration_GetTransactionTypeUpdates",
+  "result": [
+   {
+    "key": "GetTransactionTypeUpdates all",
+    "same": false,
+    "error": "line 41: AnalysisException: [DELTA_INVALID_CHARACTERS_IN_COLUMN_NAMES] Found invalid character(s) among ' ,;{}()\\n\\t=' in the column names of your schema.\nInvalid column names: WWI Transaction Type ID, Transaction Type, Valid From, Valid To.\nPlease use other characters and try again.\nAlternatively, "
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_InsertCustomerOrders",
+  "result": [
+   {
+    "key": "InsertCustomerOrders",
+    "same": false,
+    "error": "line 62: ParseException: [PARSE_SYNTAX_ERROR] Syntax error at or near 'FOR'. SQLSTATE: 42601 (line 5, pos 15)\n\n== SQL ==\n\nCREATE OR REPLACE TEMP VIEW OrdersToGenerate AS\nSELECT\n    o.OrderReference,\n    NEXT VALUE FOR `Sequences.OrderID` AS OrderID\n---------------^^^\nFROM tvp_orders o"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "sales_Website_VehicleTemperatures",
+  "result": [
+   {
+    "key": "VehicleTemperatures",
+    "same": false,
+    "error": "line 21: AnalysisException: [DATATYPE_MISMATCH.BINARY_OP_DIFF_TYPES] Cannot resolve \"(IsCompressed = 0)\" due to data type mismatch: the left and right operands of the binary operator have incompatible types (\"BOOLEAN\" and \"INT\"). SQLSTATE: 42K09; line 10 pos 17;\n'CreateViewCommand `wideworldimporter"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedCityData",
+  "result": [
+   {
+    "key": "MigrateCity",
+    "same": false,
+    "error": "line 93: AnalysisException: [DELTA_INSERT_COLUMN_ARITY_MISMATCH] Cannot write to 'wideworldimportersdw.dimension.city', not enough data columns; target table has 14 column(s) but the inserted data has 13 column(s)."
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedMovementData",
+  "result": [
+   {
+    "key": "MigrateMovement",
+    "same": false,
+    "error": "line 178: NameError: name 'lineage_restore_ts' is not defined"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedOrderData",
+  "result": [
+   {
+    "key": "MigrateOrder",
+    "same": false,
+    "error": "line 27: PySparkNotImplementedError: [RDD_NOT_SUPPORTED] Resilient Distributed Datasets (RDDs) are not available on Standard access mode or Serverless compute. Use the DataFrame API instead, or switch to Dedicated access mode."
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedCustomerData",
+  "result": [
+   {
+    "key": "MigrateCustomer",
+    "same": false,
+    "error": "line 126: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Integration`.`ETL Cutoff` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`builtin`, `system`.`ai`, `system`.`session`, `wideworldimportersdw`.`default`].\nIf you did not q"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedEmployeeData",
+  "result": [
+   {
+    "key": "MigrateEmployee",
+    "same": false,
+    "error": "line 127: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Integration`.`ETL Cutoff` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`builtin`, `system`.`ai`, `system`.`session`, `wideworldimportersdw`.`default`].\nIf you did not q"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedPaymentMethodData",
+  "result": [
+   {
+    "key": "MigratePaymentMethod",
+    "same": false,
+    "error": "line 81: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Dimension`.`Payment Method` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`builtin`, `system`.`ai`, `system`.`session`, `wideworldimportersdw`.`default`].\nIf you did not "
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedSaleData",
+  "result": [
+   {
+    "key": "MigrateSale",
+    "same": false,
+    "error": "line 85: UnsupportedOperationException: [DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE] Cannot perform Merge as multiple source rows matched and attempted to modify the same\ntarget row in the Delta table in possibly conflicting ways. By SQL semantics of Merge,\nwhen multiple source rows matc"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedStockHoldingData",
+  "result": [
+   {
+    "key": "MigrateStockHolding",
+    "same": false,
+    "error": "line 53: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Dimension`.`Stock Item` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`builtin`, `system`.`ai`, `system`.`session`, `wideworldimportersdw`.`default`].\nIf you did not qual"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedStockItemData",
+  "result": [
+   {
+    "key": "MigrateStockItem",
+    "same": false,
+    "error": "line 92: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Dimension`.`Stock Item` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`builtin`, `system`.`ai`, `system`.`session`, `wideworldimportersdw`.`default`].\nIf you did not qual"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedSupplierData",
+  "result": [
+   {
+    "key": "MigrateSupplier",
+    "same": false,
+    "error": "line 40: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Integration`.`ETL Cutoff` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`session`, `wideworldimportersdw`.`default`].\nIf you did not qualify the name with a schema, verif"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedTransactionTypeData",
+  "result": [
+   {
+    "key": "MigrateTransactionType",
+    "same": false,
+    "error": "line 88: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `Dimension`.`Transaction Type` cannot be found. Verify the spelling and correctness of the schema and catalog.\nSearch path: [`system`.`builtin`, `system`.`ai`, `system`.`session`, `wideworldimportersdw`.`default`].\nIf you did no"
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedPurchaseData",
+  "result": [
+   {
+    "key": "MigratePurchase",
+    "same": false,
+    "error": "line 56: PySparkNotImplementedError: [RDD_NOT_SUPPORTED] Resilient Distributed Datasets (RDDs) are not available on Standard access mode or Serverless compute. Use the DataFrame API instead, or switch to Dedicated access mode."
+   }
+  ]
+ },
+ {
+  "part": "first",
+  "name": "reporting_Integration_MigrateStagedTransactionData",
+  "result": [
+   {
+    "key": "MigrateTransaction",
+    "same": false,
+    "error": "line 28: PySparkNotImplementedError: [RDD_NOT_SUPPORTED] Resilient Distributed Datasets (RDDs) are not available on Standard access mode or Serverless compute. Use the DataFrame API instead, or switch to Dedicated access mode."
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_GenerateDateDimensionColumns",
+  "result": [
+   {
+    "key": "GenerateDateDimensionColumns",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_GetLastETLCutoffTime",
+  "result": [
+   {
+    "key": "GetLastETLCutoffTime",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_PopulateDateDimensionForYear",
+  "result": [
+   {
+    "key": "PopulateDateDimensionForYear",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Application_DetermineCustomerAccess",
+  "result": [
+   {
+    "key": "DetermineCustomerAccess",
+    "same": false,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetCustomerUpdates",
+  "result": [
+   {
+    "key": "GetCustomerUpdates all",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetPaymentMethodUpdates",
+  "result": [
+   {
+    "key": "GetPaymentMethodUpdates all",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetStockItemUpdates",
+  "result": [
+   {
+    "key": "GetStockItemUpdates week",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetSupplierUpdates",
+  "result": [
+   {
+    "key": "GetSupplierUpdates all",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetTransactionTypeUpdates",
+  "result": [
+   {
+    "key": "GetTransactionTypeUpdates all",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_ActivateWebsiteLogon",
+  "result": [
+   {
+    "key": "ActivateWebsiteLogon",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_CalculateCustomerPrice",
+  "result": [
+   {
+    "key": "CalculateCustomerPrice",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_ChangePassword",
+  "result": [
+   {
+    "key": "ChangePassword",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_InvoiceCustomerOrders",
+  "result": [
+   {
+    "key": "InvoiceCustomerOrders",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_RecordColdRoomTemperatures",
+  "result": [
+   {
+    "key": "RecordColdRoomTemperatures",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_SearchForCustomers",
+  "result": [
+   {
+    "key": "SearchForCustomers Tailspin",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "SearchForCustomers tailspin",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "SearchForCustomers zzzz",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_SearchForPeople",
+  "result": [
+   {
+    "key": "SearchForPeople Kayla",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_SearchForSuppliers",
+  "result": [
+   {
+    "key": "SearchForSuppliers con",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_VehicleTemperatures",
+  "result": [
+   {
+    "key": "VehicleTemperatures",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetEmployeeUpdates",
+  "result": [
+   {
+    "key": "GetEmployeeUpdates week",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "GetEmployeeUpdates early",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedCityData",
+  "result": [
+   {
+    "key": "MigrateCity",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedCustomerData",
+  "result": [
+   {
+    "key": "MigrateCustomer",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedEmployeeData",
+  "result": [
+   {
+    "key": "MigrateEmployee",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedMovementData",
+  "result": [
+   {
+    "key": "MigrateMovement",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedOrderData",
+  "result": [
+   {
+    "key": "MigrateOrder",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_RecordVehicleTemperature",
+  "result": [
+   {
+    "key": "RecordVehicleTemperature",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedPaymentMethodData",
+  "result": [
+   {
+    "key": "MigratePaymentMethod",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedStockHoldingData",
+  "result": [
+   {
+    "key": "MigrateStockHolding",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedStockItemData",
+  "result": [
+   {
+    "key": "MigrateStockItem",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedSupplierData",
+  "result": [
+   {
+    "key": "MigrateSupplier",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedTransactionTypeData",
+  "result": [
+   {
+    "key": "MigrateTransactionType",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetPurchaseUpdates",
+  "result": [
+   {
+    "key": "GetPurchaseUpdates week",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "GetPurchaseUpdates early",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedPurchaseData",
+  "result": [
+   {
+    "key": "MigratePurchase",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetCityUpdates",
+  "result": [
+   {
+    "key": "GetCityUpdates early",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Integration_GetSaleUpdates",
+  "result": [
+   {
+    "key": "GetSaleUpdates week",
+    "same": true,
+    "error": ""
+   },
+   {
+    "key": "GetSaleUpdates early",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "sales_Website_InsertCustomerOrders",
+  "result": [
+   {
+    "key": "InsertCustomerOrders",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedSaleData",
+  "result": [
+   {
+    "key": "MigrateSale",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "second",
+  "name": "reporting_Integration_MigrateStagedTransactionData",
+  "result": [
+   {
+    "key": "MigrateTransaction",
+    "same": true,
+    "error": ""
+   }
+  ]
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedCityData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 142: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "City": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "City": 3,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedCustomerData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 126: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Customer": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Customer": 4,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedEmployeeData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 127: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Employee": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Employee": 3,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedMovementData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 160: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Movement": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Movement": 2,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "names",
+  "name": "GetCityUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetCustomerUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetEmployeeUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetMovementUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetOrderUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetPaymentMethodUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetPurchaseUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetSaleUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetStockItemUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetSupplierUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetTransactionTypeUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetTransactionUpdates week",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetStockHoldingUpdates",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GetLastETLCutoffTime",
+  "result": true
+ },
+ {
+  "part": "names",
+  "name": "GenerateDateDimensionColumns",
+  "result": false
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedOrderData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 193: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Order": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Order": 3,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedPaymentMethodData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 124: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Payment_Method": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Payment_Method": 4,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedPurchaseData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 166: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Purchase": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Purchase": 3,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedSaleData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 193: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Sale": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Sale": 3,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedStockHoldingData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 115: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Stock_Holding": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Stock_Holding": 3,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedStockItemData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 179: AnalysisException: [DELTA_MERGE_UNRESOLVED_EXPRESSION] Cannot resolve target.`No Such Column` in UPDATE clause",
+   "rows_left_behind": {
+    "Stock_Item": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Stock_Item": 4,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedSupplierData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 128: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Supplier": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Supplier": 4,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedTransactionData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 145: AnalysisException: [UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `No",
+   "rows_left_behind": {
+    "Transaction": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Transaction": 2,
+    "Lineage": 2
+   }
+  }
+ },
+ {
+  "part": "undo",
+  "name": "reporting_Integration_MigrateStagedTransactionTypeData",
+  "result": {
+   "failed_as_planned": true,
+   "error": "line 131: AnalysisException: [DELTA_MERGE_UNRESOLVED_EXPRESSION] Cannot resolve target.`No Such Column` in UPDATE clause",
+   "rows_left_behind": {
+    "Transaction_Type": 0,
+    "Lineage": 0
+   },
+   "versions_since": {
+    "Transaction_Type": 4,
+    "Lineage": 2
+   }
+  }
+ }
+]
