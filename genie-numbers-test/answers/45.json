@@ -1,0 +1,27 @@
+{
+ "n": 45,
+ "page": true,
+ "round": 1,
+ "q": 9,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nWho was our biggest customer in 2010, and how much did they spend?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:01:15+00:00",
+ "status": "completed",
+ "final_answer": "## Biggest Customer in 2010\n\nCustomer **18102** was the biggest customer in 2010, spending **£305,580**.\n\nThis represents their total sales (product amounts after returns) for the year.",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  `customer_id`,\n  SUM(`amount`) as total_sales\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2010\n  AND `line_type` IN ('product sale', 'product return')\n  AND `customer_id` IS NOT NULL\nGROUP BY `customer_id`\nORDER BY total_sales DESC\nLIMIT 1\n",
+   "columns": [
+    "customer_id",
+    "total_sales"
+   ],
+   "rows": [
+    [
+     "18102",
+     "305580.20999999985"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

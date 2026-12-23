@@ -1,0 +1,75 @@
+{
+ "n": 44,
+ "page": true,
+ "round": 1,
+ "q": 8,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nWhat was our best-selling product by sales value in 2011, and how much did it bring in?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:00:37+00:00",
+ "status": "completed",
+ "final_answer": "## Best-Selling Product in 2011\n\nThe **REGENCY CAKESTAND 3 TIER** (product code 22423) was the best-selling product by sales value in 2011, bringing in **£137,864.83**. workspace.default.sales_lines\n\n### Top 10 Products by Sales Value\n\n| product_code | product_name | total_sales |\n| --- | --- | --- |\n| 22423 | REGENCY CAKESTAND 3 TIER | 137864.8299999998 |\n| 47566 | PARTY BUNTING | 97095.24000000046 |\n| 85123A | WHITE HANGING HEART T-LIGHT HOLDER | 89969.15999999909 |\n| 85099B | JUMBO BAG RED RETROSPOT | 88383.68000000181 |\n| 23084 | RABBIT NIGHT LIGHT | 66756.59000000026 |\n| 84879 | ASSORTED COLOUR BIRD ORNAMENT | 54973.85999999957 |\n| 22086 | PAPER CHAIN KIT 50'S CHRISTMAS | 54586.78999999996 |\n| 22502 | PICNIC BASKET WICKER SMALL | 49908.610000000066 |\n| 22197 | SMALL POPCORN HOLDER | 48362.37000000009 |\n| 79321 | CHILLI LIGHTS | 46261.61999999994 |\n\nThe top product significantly outperformed the second-place PARTY BUNTING (£97,095.24) by over £40,000.",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  `product_code`,\n  `product_name`,\n  SUM(`amount`) AS total_sales\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2011\n  AND `line_type` IN ('product sale', 'product return')\nGROUP BY `product_code`, `product_name`\nORDER BY total_sales DESC\nLIMIT 10\n",
+   "columns": [
+    "product_code",
+    "product_name",
+    "total_sales"
+   ],
+   "rows": [
+    [
+     "22423",
+     "REGENCY CAKESTAND 3 TIER",
+     "137864.8299999998"
+    ],
+    [
+     "47566",
+     "PARTY BUNTING",
+     "97095.24000000046"
+    ],
+    [
+     "85123A",
+     "WHITE HANGING HEART T-LIGHT HOLDER",
+     "89969.15999999909"
+    ],
+    [
+     "85099B",
+     "JUMBO BAG RED RETROSPOT",
+     "88383.68000000181"
+    ],
+    [
+     "23084",
+     "RABBIT NIGHT LIGHT",
+     "66756.59000000026"
+    ],
+    [
+     "84879",
+     "ASSORTED COLOUR BIRD ORNAMENT",
+     "54973.85999999957"
+    ],
+    [
+     "22086",
+     "PAPER CHAIN KIT 50'S CHRISTMAS",
+     "54586.78999999996"
+    ],
+    [
+     "22502",
+     "PICNIC BASKET WICKER SMALL",
+     "49908.610000000066"
+    ],
+    [
+     "22197",
+     "SMALL POPCORN HOLDER",
+     "48362.37000000009"
+    ],
+    [
+     "79321",
+     "CHILLI LIGHTS",
+     "46261.61999999994"
+    ]
+   ],
+   "total_row_count": 10
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

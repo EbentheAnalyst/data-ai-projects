@@ -1,0 +1,72 @@
+{
+ "n": 19,
+ "page": false,
+ "round": 2,
+ "q": 7,
+ "message": "Use the table workspace.default.sales_lines.\n\nWhat percentage of our sales was returned in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:56:06+00:00",
+ "status": "completed",
+ "final_answer": "## Return Rate for 2011: 4.86%\n\nIn 2011, **4.86%** of your sales were returned. workspace.default.sales_lines\n\n### Breakdown\n\n- **Total sales**: $9.49M\n- **Total returns**: $461K\n\n| total_sales | total_returns | return_percentage |\n| --- | --- | --- |\n| 9493501.290002545 | 461116.32000000775 | 4.86 |\n\nThis return rate indicates that for every $100 in product sales, approximately $4.86 was returned by customers.",
+ "queries": [
+  {
+   "sql": "SELECT DISTINCT `line_type`\nFROM `workspace`.`default`.`sales_lines`\nLIMIT 20",
+   "columns": [
+    "line_type"
+   ],
+   "rows": [
+    [
+     "product sale"
+    ],
+    [
+     "postage"
+    ],
+    [
+     "product return"
+    ],
+    [
+     "stock correction"
+    ],
+    [
+     "discount"
+    ],
+    [
+     "manual entry"
+    ],
+    [
+     "fee"
+    ],
+    [
+     "test"
+    ],
+    [
+     "gift voucher"
+    ],
+    [
+     "adjustment"
+    ],
+    [
+     "sample"
+    ]
+   ],
+   "total_row_count": 11
+  },
+  {
+   "sql": "WITH sales_2011 AS (\n  SELECT \n    SUM(CASE WHEN `line_type` = 'product sale' THEN `amount` ELSE 0 END) AS total_sales,\n    SUM(CASE WHEN `line_type` = 'product return' THEN ABS(`amount`) ELSE 0 END) AS total_returns\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) = 2011\n)\nSELECT \n  total_sales,\n  total_returns,\n  ROUND((total_returns / total_sales) * 100, 2) AS return_percentage\nFROM sales_2011",
+   "columns": [
+    "total_sales",
+    "total_returns",
+    "return_percentage"
+   ],
+   "rows": [
+    [
+     "9493501.290002545",
+     "461116.32000000775",
+     "4.86"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

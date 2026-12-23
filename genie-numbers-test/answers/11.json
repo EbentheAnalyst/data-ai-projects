@@ -1,0 +1,64 @@
+{
+ "n": 11,
+ "page": false,
+ "round": 1,
+ "q": 11,
+ "message": "Use the table workspace.default.sales_lines.\n\nWhich country was our least profitable in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:54:28+00:00",
+ "status": "completed",
+ "final_answer": "**Saudi Arabia** was your least profitable country in 2011, with total profit of **$131.17**. workspace.default.sales_lines\n\nThe bottom five countries by profitability were:\n\n| country | total_profit |\n| --- | --- |\n| Saudi Arabia | 131.17 |\n| Bahrain | 342.65999999999997 |\n| Czech Republic | 707.72 |\n| South Africa | 1002.3099999999998 |\n| Brazil | 1143.6000000000001 |\n| European Community | 1291.75 |\n| Lebanon | 1693.8800000000003 |\n| USA | 1730.9200000000005 |\n| United Arab Emirates | 1902.2800000000007 |\n| Malta | 2505.4700000000003 |",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  `country`,\n  SUM(`amount`) as total_profit\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2011\nGROUP BY `country`\nORDER BY total_profit ASC\nLIMIT 10\n",
+   "columns": [
+    "country",
+    "total_profit"
+   ],
+   "rows": [
+    [
+     "Saudi Arabia",
+     "131.17"
+    ],
+    [
+     "Bahrain",
+     "342.65999999999997"
+    ],
+    [
+     "Czech Republic",
+     "707.72"
+    ],
+    [
+     "South Africa",
+     "1002.3099999999998"
+    ],
+    [
+     "Brazil",
+     "1143.6000000000001"
+    ],
+    [
+     "European Community",
+     "1291.75"
+    ],
+    [
+     "Lebanon",
+     "1693.8800000000003"
+    ],
+    [
+     "USA",
+     "1730.9200000000005"
+    ],
+    [
+     "United Arab Emirates",
+     "1902.2800000000007"
+    ],
+    [
+     "Malta",
+     "2505.4700000000003"
+    ]
+   ],
+   "total_row_count": 10
+  }
+ ],
+ "note": "The result is copied from the table in the reply."
+}

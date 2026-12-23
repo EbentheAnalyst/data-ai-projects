@@ -1,0 +1,64 @@
+{
+ "n": 63,
+ "page": true,
+ "round": 3,
+ "q": 3,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nWhich country outside the United Kingdom brought in the most sales in 2011, and how much?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:04:56+00:00",
+ "status": "completed",
+ "final_answer": "**Netherlands brought in the most sales outside the UK in 2011, with £274,725.**\n\nThe top five international markets were:\n\n| country | sales |\n| --- | --- |\n| Netherlands | 274725.05999999994 |\n| Ireland | 250983.5099999986 |\n| Germany | 188189.5599999991 |\n| France | 173674.03000000044 |\n| Australia | 135984.89999999973 |\n| Switzerland | 51280.43000000012 |\n| Spain | 50061.47 |\n| Belgium | 35063.04999999994 |\n| Sweden | 32530.609999999997 |\n| Norway | 28505.840000000037 |\n\nNetherlands led by a significant margin, followed by Ireland (£250,984) and Germany (£188,190).",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  `country`,\n  SUM(`amount`) AS sales\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2011\n  AND `line_type` IN ('product sale', 'product return')\n  AND `country` != 'United Kingdom'\nGROUP BY `country`\nORDER BY sales DESC\nLIMIT 10\n",
+   "columns": [
+    "country",
+    "sales"
+   ],
+   "rows": [
+    [
+     "Netherlands",
+     "274725.05999999994"
+    ],
+    [
+     "Ireland",
+     "250983.5099999986"
+    ],
+    [
+     "Germany",
+     "188189.5599999991"
+    ],
+    [
+     "France",
+     "173674.03000000044"
+    ],
+    [
+     "Australia",
+     "135984.89999999973"
+    ],
+    [
+     "Switzerland",
+     "51280.43000000012"
+    ],
+    [
+     "Spain",
+     "50061.47"
+    ],
+    [
+     "Belgium",
+     "35063.04999999994"
+    ],
+    [
+     "Sweden",
+     "32530.609999999997"
+    ],
+    [
+     "Norway",
+     "28505.840000000037"
+    ]
+   ],
+   "total_row_count": 10
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

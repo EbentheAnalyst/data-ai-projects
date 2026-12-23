@@ -1,0 +1,51 @@
+{
+ "n": 26,
+ "page": false,
+ "round": 3,
+ "q": 2,
+ "message": "Use the table workspace.default.sales_lines.\n\nBy what percentage did our sales grow in November 2011 compared with November 2010?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:57:40+00:00",
+ "status": "completed",
+ "final_answer": "## Sales Growth: November 2011 vs November 2010\n\nSales grew by **2.75%** in November 2011 compared to November 2010.\n\n| nov_2010_sales | nov_2011_sales | growth_percentage |\n| --- | --- | --- |\n| 1422654.6399998253 | 1461756.2499997574 | 2.75 |\n\nNovember 2010 sales totaled $1,422,655, while November 2011 reached $1,461,756 — an increase of approximately $39,102.",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  YEAR(`invoice_time`) AS year,\n  MONTH(`invoice_time`) AS month,\n  SUM(`amount`) AS total_sales\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) IN (2010, 2011)\n  AND MONTH(`invoice_time`) = 11\nGROUP BY YEAR(`invoice_time`), MONTH(`invoice_time`)\nORDER BY year\n",
+   "columns": [
+    "year",
+    "month",
+    "total_sales"
+   ],
+   "rows": [
+    [
+     "2010",
+     "11",
+     "1422654.6399998253"
+    ],
+    [
+     "2011",
+     "11",
+     "1461756.2499997574"
+    ]
+   ],
+   "total_row_count": 2
+  },
+  {
+   "sql": "\nWITH monthly_sales AS (\n  SELECT \n    YEAR(`invoice_time`) AS year,\n    SUM(`amount`) AS total_sales\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) IN (2010, 2011)\n    AND MONTH(`invoice_time`) = 11\n  GROUP BY YEAR(`invoice_time`)\n)\nSELECT \n  MAX(CASE WHEN year = 2010 THEN total_sales END) AS nov_2010_sales,\n  MAX(CASE WHEN year = 2011 THEN total_sales END) AS nov_2011_sales,\n  ROUND(\n    ((MAX(CASE WHEN year = 2011 THEN total_sales END) - \n      MAX(CASE WHEN year = 2010 THEN total_sales END)) / \n     MAX(CASE WHEN year = 2010 THEN total_sales END)) * 100, \n    2\n  ) AS growth_percentage\nFROM monthly_sales\n",
+   "columns": [
+    "nov_2010_sales",
+    "nov_2011_sales",
+    "growth_percentage"
+   ],
+   "rows": [
+    [
+     "1422654.6399998253",
+     "1461756.2499997574",
+     "2.75"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Results copied from the tables in the reply and Genie's progress steps."
+}

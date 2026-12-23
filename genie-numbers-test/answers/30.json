@@ -1,0 +1,25 @@
+{
+ "n": 30,
+ "page": false,
+ "round": 3,
+ "q": 6,
+ "message": "Use the table workspace.default.sales_lines.\n\nWhat was our average order value in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:58:04+00:00",
+ "status": "completed",
+ "final_answer": "## Average Order Value in 2011: $376.91\n\nThe average order value in 2011 was **$376.91**. workspace.default.sales_lines\n\nThis was calculated by summing all line items per invoice to get each order's total, then averaging across all orders placed in 2011.",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  AVG(`order_total`) AS `avg_order_value`\nFROM (\n  SELECT \n    `invoice`,\n    SUM(`amount`) AS `order_total`\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) = 2011\n  GROUP BY `invoice`\n)\n",
+   "columns": [
+    "avg_order_value"
+   ],
+   "rows": [
+    [
+     "376.9134621989535"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

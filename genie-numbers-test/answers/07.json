@@ -1,0 +1,100 @@
+{
+ "n": 7,
+ "page": false,
+ "round": 1,
+ "q": 7,
+ "message": "Use the table workspace.default.sales_lines.\n\nWhat percentage of our sales was returned in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:54:07+00:00",
+ "status": "completed",
+ "final_answer": "## 4.86% of sales was returned in 2011\n\nIn 2011, **4.86%** of your sales was returned. workspace.default.sales_lines\n\n**Key figures:**\n- Total sales: $9.49M\n- Total returns: $461K\n- Return rate: 4.86%\n\n| total_sales | total_returns | return_percentage |\n| --- | --- | --- |\n| 9493501.290002545 | 461116.32000000775 | 4.86 |",
+ "queries": [
+  {
+   "sql": "SELECT \n  DISTINCT `line_type`,\n  COUNT(*) as count\nFROM `workspace`.`default`.`sales_lines`\nGROUP BY `line_type`\nORDER BY count DESC",
+   "columns": [
+    "line_type",
+    "count"
+   ],
+   "rows": [
+    [
+     "product sale",
+     "1015088"
+    ],
+    [
+     "product return",
+     "17974"
+    ],
+    [
+     "stock correction",
+     "5973"
+    ],
+    [
+     "postage",
+     "3789"
+    ],
+    [
+     "manual entry",
+     "1403"
+    ],
+    [
+     "discount",
+     "173"
+    ],
+    [
+     "fee",
+     "152"
+    ],
+    [
+     "sample",
+     "102"
+    ],
+    [
+     "gift voucher",
+     "101"
+    ],
+    [
+     "adjustment",
+     "76"
+    ],
+    [
+     "test",
+     "17"
+    ]
+   ],
+   "total_row_count": 11
+  },
+  {
+   "sql": "SELECT \n  MIN(`invoice_time`) as earliest_date,\n  MAX(`invoice_time`) as latest_date,\n  COUNT(*) as total_records\nFROM `workspace`.`default`.`sales_lines`",
+   "columns": [
+    "earliest_date",
+    "latest_date",
+    "total_records"
+   ],
+   "rows": [
+    [
+     "2009-12-01T07:45:00.000Z",
+     "2011-12-09T12:50:00.000Z",
+     "1044848"
+    ]
+   ],
+   "total_row_count": 1
+  },
+  {
+   "sql": "WITH sales_2011 AS (\n  SELECT \n    SUM(CASE WHEN `line_type` = 'product sale' THEN `amount` ELSE 0 END) as total_sales,\n    SUM(CASE WHEN `line_type` = 'product return' THEN ABS(`amount`) ELSE 0 END) as total_returns\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) = 2011\n)\nSELECT \n  total_sales,\n  total_returns,\n  ROUND((total_returns / total_sales) * 100, 2) as return_percentage\nFROM sales_2011",
+   "columns": [
+    "total_sales",
+    "total_returns",
+    "return_percentage"
+   ],
+   "rows": [
+    [
+     "9493501.290002545",
+     "461116.32000000775",
+     "4.86"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Results are copied from the tables in the reply and Genie's progress steps."
+}

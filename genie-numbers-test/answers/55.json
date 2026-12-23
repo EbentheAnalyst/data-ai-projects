@@ -1,0 +1,36 @@
+{
+ "n": 55,
+ "page": true,
+ "round": 2,
+ "q": 7,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nWhat percentage of our sales was returned in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:03:07+00:00",
+ "status": "completed",
+ "final_answer": "**4.9% of sales was returned in 2011**\n\nIn 2011, £461,116 worth of products was returned out of £9,493,501 in sales before returns, giving a return rate of **4.86%**. workspace.default.sales_lines",
+ "queries": [
+  {
+   "sql": "SELECT \n  SUM(CASE WHEN `line_type` = 'product sale' THEN `amount` ELSE 0 END) AS sales_before_returns,\n  ABS(SUM(CASE WHEN `line_type` = 'product return' THEN `amount` ELSE 0 END)) AS return_value,\n  (ABS(SUM(CASE WHEN `line_type` = 'product return' THEN `amount` ELSE 0 END)) / \n   SUM(CASE WHEN `line_type` = 'product sale' THEN `amount` ELSE 0 END)) * 100 AS return_rate_percentage\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_date`) = 2011",
+   "columns": null,
+   "rows": null,
+   "total_row_count": null,
+   "error": "[UNRESOLVED_COLUMN.WITH_SUGGESTION] A column, variable, or function parameter with name `invoice_date` cannot be resolved. Did you mean one of the following? [`invoice_time`, `invoice`, `line_type`, `product_name`, `amount`]. SQLSTATE: 42703; line 7 pos 11"
+  },
+  {
+   "sql": "SELECT \n  SUM(CASE WHEN `line_type` = 'product sale' THEN `amount` ELSE 0 END) AS sales_before_returns,\n  ABS(SUM(CASE WHEN `line_type` = 'product return' THEN `amount` ELSE 0 END)) AS return_value,\n  (ABS(SUM(CASE WHEN `line_type` = 'product return' THEN `amount` ELSE 0 END)) / \n   SUM(CASE WHEN `line_type` = 'product sale' THEN `amount` ELSE 0 END)) * 100 AS return_rate_percentage\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2011",
+   "columns": [
+    "sales_before_returns",
+    "return_value",
+    "return_rate_percentage"
+   ],
+   "rows": [
+    [
+     "9493501.290002545",
+     "461116.32000000775",
+     "4.857178673221459"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

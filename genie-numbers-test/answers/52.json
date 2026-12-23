@@ -1,0 +1,25 @@
+{
+ "n": 52,
+ "page": true,
+ "round": 2,
+ "q": 4,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nHow many customers bought from us in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:02:18+00:00",
+ "status": "completed",
+ "final_answer": "**4,214 customers** bought from you in 2011. workspace.default.sales_lines\n\nThis count includes every customer number that placed at least one order (an invoice with at least one \"product sale\" line) during 2011, following your measurement rules.",
+ "queries": [
+  {
+   "sql": "\nSELECT COUNT(DISTINCT `customer_id`) AS customer_count\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2011\n  AND `line_type` = 'product sale'\n  AND `customer_id` IS NOT NULL\n",
+   "columns": [
+    "customer_count"
+   ],
+   "rows": [
+    [
+     "4214"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

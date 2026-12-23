@@ -1,0 +1,26 @@
+{
+ "n": 13,
+ "page": false,
+ "round": 2,
+ "q": 1,
+ "message": "Use the table workspace.default.sales_lines.\n\nWhat were our total sales in 2010?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:55:27+00:00",
+ "status": "completed",
+ "final_answer": "## Total Sales in 2010: $9.11M\n\nYour total sales in 2010 were **$9,111,106.08**. workspace.default.sales_lines\n\n| total_sales |\n| --- |\n| 9111106.080004282 |",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  SUM(`amount`) AS total_sales\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2010\n",
+   "columns": [
+    "total_sales"
+   ],
+   "rows": [
+    [
+     "9111106.080004282"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

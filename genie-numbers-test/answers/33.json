@@ -1,0 +1,78 @@
+{
+ "n": 33,
+ "page": false,
+ "round": 3,
+ "q": 9,
+ "message": "Use the table workspace.default.sales_lines.\n\nWho was our biggest customer in 2010, and how much did they spend?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:58:42+00:00",
+ "status": "completed",
+ "final_answer": "## Biggest Customer in 2010\n\nCustomer **18102** was your biggest customer in 2010, spending **$300,771**.\n\nThis was significantly ahead of the second-largest customer (14646) who spent $237,748.\n\n| customer_id | total_spent |\n| --- | --- |\n| 18102 | 300770.98999999976 |\n| 14646 | 237748.4600000002 |\n| 14156 | 172155.83000000037 |\n| 14911 | 133847.51999999888 |\n| 13694 | 109787.43000000011 |\n| 17511 | 78633.18999999992 |\n| 15061 | 76371.3599999999 |\n| 16684 | 75837.24999999993 |\n| 13089 | 55334.95000000014 |\n| 16754 | 54558.18000000001 |",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  `customer_id`,\n  SUM(`amount`) as total_spent\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2010\nGROUP BY `customer_id`\nORDER BY total_spent DESC\nLIMIT 1\n",
+   "columns": [
+    "customer_id",
+    "total_spent"
+   ],
+   "rows": [
+    [
+     null,
+     "1176188.8999999005"
+    ]
+   ],
+   "total_row_count": 1
+  },
+  {
+   "sql": "\nSELECT \n  `customer_id`,\n  SUM(`amount`) as total_spent\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2010\n  AND `customer_id` IS NOT NULL\nGROUP BY `customer_id`\nORDER BY total_spent DESC\nLIMIT 10\n",
+   "columns": [
+    "customer_id",
+    "total_spent"
+   ],
+   "rows": [
+    [
+     "18102",
+     "300770.98999999976"
+    ],
+    [
+     "14646",
+     "237748.4600000002"
+    ],
+    [
+     "14156",
+     "172155.83000000037"
+    ],
+    [
+     "14911",
+     "133847.51999999888"
+    ],
+    [
+     "13694",
+     "109787.43000000011"
+    ],
+    [
+     "17511",
+     "78633.18999999992"
+    ],
+    [
+     "15061",
+     "76371.3599999999"
+    ],
+    [
+     "16684",
+     "75837.24999999993"
+    ],
+    [
+     "13089",
+     "55334.95000000014"
+    ],
+    [
+     "16754",
+     "54558.18000000001"
+    ]
+   ],
+   "total_row_count": 10
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

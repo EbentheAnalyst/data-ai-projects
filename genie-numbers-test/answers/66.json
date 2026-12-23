@@ -1,0 +1,30 @@
+{
+ "n": 66,
+ "page": true,
+ "round": 3,
+ "q": 6,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nWhat was our average order value in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:05:39+00:00",
+ "status": "completed",
+ "final_answer": "## Average Order Value in 2011: £521\n\nThe average order value in 2011 was **£520.96**.\n\nThis is calculated as sales before returns (£9.49M) divided by the number of orders (18,223), following the agreed definitions where:\n- An **order** is an invoice with at least one \"product sale\" line\n- **Average order value** is sales before returns ÷ number of orders\n\n| number_of_orders | total_sales_before_returns | average_order_value |\n| --- | --- | --- |\n| 18223 | 9493501.290000023 | 520.9625906821063 |",
+ "queries": [
+  {
+   "sql": "\nWITH orders_2011 AS (\n  SELECT \n    `invoice`,\n    SUM(CASE WHEN `line_type` = 'product sale' THEN `amount` ELSE 0 END) AS sales_before_returns\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) = 2011\n  GROUP BY `invoice`\n  HAVING SUM(CASE WHEN `line_type` = 'product sale' THEN 1 ELSE 0 END) > 0\n)\nSELECT \n  COUNT(*) AS number_of_orders,\n  SUM(sales_before_returns) AS total_sales_before_returns,\n  SUM(sales_before_returns) / COUNT(*) AS average_order_value\nFROM orders_2011\n",
+   "columns": [
+    "number_of_orders",
+    "total_sales_before_returns",
+    "average_order_value"
+   ],
+   "rows": [
+    [
+     "18223",
+     "9493501.290000023",
+     "520.9625906821063"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

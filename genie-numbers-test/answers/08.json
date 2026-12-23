@@ -1,0 +1,27 @@
+{
+ "n": 8,
+ "page": false,
+ "round": 1,
+ "q": 8,
+ "message": "Use the table workspace.default.sales_lines.\n\nWhat was our best-selling product by sales value in 2011, and how much did it bring in?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:54:07+00:00",
+ "status": "completed",
+ "final_answer": "**DOTCOM POSTAGE** was your best-selling product by sales value in 2011, bringing in **$181,574.29**. workspace.default.sales_lines",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  `product_name`,\n  SUM(`amount`) AS total_sales_value\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2011\nGROUP BY `product_name`\nORDER BY total_sales_value DESC\nLIMIT 1\n",
+   "columns": [
+    "product_name",
+    "total_sales_value"
+   ],
+   "rows": [
+    [
+     "DOTCOM POSTAGE",
+     "181574.29000000004"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

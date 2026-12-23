@@ -1,0 +1,25 @@
+{
+ "n": 4,
+ "page": false,
+ "round": 1,
+ "q": 4,
+ "message": "Use the table workspace.default.sales_lines.\n\nHow many customers bought from us in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:53:17+00:00",
+ "status": "completed",
+ "final_answer": "**4,244 customers** bought from you in 2011. workspace.default.sales_lines",
+ "queries": [
+  {
+   "sql": "\nSELECT COUNT(DISTINCT `customer_id`) AS customer_count\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2011\n",
+   "columns": [
+    "customer_count"
+   ],
+   "rows": [
+    [
+     "4244"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

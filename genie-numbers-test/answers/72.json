@@ -1,0 +1,51 @@
+{
+ "n": 72,
+ "page": true,
+ "round": 3,
+ "q": 12,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nHow do our December 2011 sales compare with December 2010, as a percentage change?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:06:43+00:00",
+ "status": "completed",
+ "final_answer": "## December 2011 sales increased 9.7% versus December 2010\n\nComparing the same period (December 1-9) in both years:\n\n- **December 2010**: £402,364\n- **December 2011**: £441,367\n- **Change**: +£39,003 (+9.7%)\n\n| dec_2010_sales | dec_2011_sales | percentage_change |\n| --- | --- | --- |\n| 402363.5100000066 | 441366.51000001765 | 9.7 |\n\nSales grew by nearly 10% year-over-year in the first nine days of December. workspace.default.sales_lines",
+ "queries": [
+  {
+   "sql": "\nWITH december_sales AS (\n  SELECT \n    YEAR(`invoice_time`) AS year,\n    SUM(`amount`) AS sales\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE `line_type` IN ('product sale', 'product return')\n    AND MONTH(`invoice_time`) = 12\n    AND DAY(`invoice_time`) <= 9\n    AND YEAR(`invoice_time`) IN (2010, 2011)\n  GROUP BY YEAR(`invoice_time`)\n)\nSELECT \n  year,\n  sales,\n  ROUND(sales, 2) AS sales_rounded\nFROM december_sales\nORDER BY year\n",
+   "columns": [
+    "year",
+    "sales",
+    "sales_rounded"
+   ],
+   "rows": [
+    [
+     "2010",
+     "402363.5100000066",
+     "402363.51"
+    ],
+    [
+     "2011",
+     "441366.51000001765",
+     "441366.51"
+    ]
+   ],
+   "total_row_count": 2
+  },
+  {
+   "sql": "\nWITH december_sales AS (\n  SELECT \n    YEAR(`invoice_time`) AS year,\n    SUM(`amount`) AS sales\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE `line_type` IN ('product sale', 'product return')\n    AND MONTH(`invoice_time`) = 12\n    AND DAY(`invoice_time`) <= 9\n    AND YEAR(`invoice_time`) IN (2010, 2011)\n  GROUP BY YEAR(`invoice_time`)\n)\nSELECT \n  MAX(CASE WHEN year = 2010 THEN sales END) AS dec_2010_sales,\n  MAX(CASE WHEN year = 2011 THEN sales END) AS dec_2011_sales,\n  ROUND(\n    ((MAX(CASE WHEN year = 2011 THEN sales END) - MAX(CASE WHEN year = 2010 THEN sales END)) \n    / MAX(CASE WHEN year = 2010 THEN sales END)) * 100, \n    1\n  ) AS percentage_change\nFROM december_sales\n",
+   "columns": [
+    "dec_2010_sales",
+    "dec_2011_sales",
+    "percentage_change"
+   ],
+   "rows": [
+    [
+     "402363.5100000066",
+     "441366.51000001765",
+     "9.7"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Results copied from the tables in the reply and Genie's progress steps."
+}

@@ -1,0 +1,30 @@
+{
+ "n": 70,
+ "page": true,
+ "round": 3,
+ "q": 10,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nWhat percentage of our 2010 customers bought from us again in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:06:20+00:00",
+ "status": "completed",
+ "final_answer": "## Customer Retention: 2010 to 2011\n\n**63.2%** of 2010 customers bought from us again in 2011.\n\n| customers_2010 | retained_customers | retention_rate_pct |\n| --- | --- | --- |\n| 4205 | 2656 | 63.2 |\n\nOf the **4,205 customers** who placed orders in 2010, **2,656 returned** to make purchases in 2011. workspace.default.sales_lines",
+ "queries": [
+  {
+   "sql": "WITH customers_2010 AS (\n  SELECT DISTINCT `customer_id`\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) = 2010\n    AND `line_type` = 'product sale'\n    AND `customer_id` IS NOT NULL\n),\ncustomers_2011 AS (\n  SELECT DISTINCT `customer_id`\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) = 2011\n    AND `line_type` = 'product sale'\n    AND `customer_id` IS NOT NULL\n),\nretained_customers AS (\n  SELECT c2010.`customer_id`\n  FROM customers_2010 c2010\n  INNER JOIN customers_2011 c2011\n    ON c2010.`customer_id` = c2011.`customer_id`\n)\nSELECT \n  COUNT(DISTINCT c2010.`customer_id`) AS customers_2010,\n  COUNT(DISTINCT rc.`customer_id`) AS retained_customers,\n  ROUND(COUNT(DISTINCT rc.`customer_id`) * 100.0 / COUNT(DISTINCT c2010.`customer_id`), 1) AS retention_rate_pct\nFROM customers_2010 c2010\nLEFT JOIN retained_customers rc\n  ON c2010.`customer_id` = rc.`customer_id`",
+   "columns": [
+    "customers_2010",
+    "retained_customers",
+    "retention_rate_pct"
+   ],
+   "rows": [
+    [
+     "4205",
+     "2656",
+     "63.2"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

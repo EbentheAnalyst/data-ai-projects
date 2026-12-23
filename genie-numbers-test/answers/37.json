@@ -1,0 +1,25 @@
+{
+ "n": 37,
+ "page": true,
+ "round": 1,
+ "q": 1,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nWhat were our total sales in 2010?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:59:53+00:00",
+ "status": "completed",
+ "final_answer": "## Total Sales in 2010: £9.17M\n\nYour total sales in 2010 were **£9,167,335** (after returns). workspace.default.sales_lines\n\nThis figure includes all product sales minus product returns recorded during 2010, following the measurement rules where returns count in the period they were recorded.",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  SUM(`amount`) AS total_sales_2010\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2010\n  AND `line_type` IN ('product sale', 'product return')\n",
+   "columns": [
+    "total_sales_2010"
+   ],
+   "rows": [
+    [
+     "9167334.840004016"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

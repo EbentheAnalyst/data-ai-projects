@@ -1,0 +1,25 @@
+{
+ "n": 17,
+ "page": false,
+ "round": 2,
+ "q": 5,
+ "message": "Use the table workspace.default.sales_lines.\n\nHow many orders did we receive in December 2010?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:56:06+00:00",
+ "status": "completed",
+ "final_answer": "## December 2010 Orders\n\nYou received **2,025 orders** in December 2010. workspace.default.sales_lines",
+ "queries": [
+  {
+   "sql": "\nSELECT COUNT(DISTINCT `invoice`) AS order_count\nFROM `workspace`.`default`.`sales_lines`\nWHERE `invoice_time` >= '2010-12-01' \n  AND `invoice_time` < '2011-01-01'\n",
+   "columns": [
+    "order_count"
+   ],
+   "rows": [
+    [
+     "2025"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "n": 0,
+ "message": "How many rows are in the table workspace.default.sales_lines?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:53:17+00:00",
+ "status": "completed",
+ "final_answer": "The table `workspace.default.sales_lines` contains **1,044,848 rows**. workspace.default.sales_lines",
+ "queries": [
+  {
+   "sql": "SELECT COUNT(*) as row_count FROM `workspace`.`default`.`sales_lines`",
+   "columns": null,
+   "rows": null,
+   "total_row_count": null
+  }
+ ],
+ "note": "Setup check, not scored. The result table was not fetched; the figure is in the reply."
+}

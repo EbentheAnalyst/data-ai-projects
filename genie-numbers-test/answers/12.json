@@ -1,0 +1,30 @@
+{
+ "n": 12,
+ "page": false,
+ "round": 1,
+ "q": 12,
+ "message": "Use the table workspace.default.sales_lines.\n\nHow do our December 2011 sales compare with December 2010, as a percentage change?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:54:28+00:00",
+ "status": "completed",
+ "final_answer": "## December 2011 vs December 2010 Sales\n\nDecember 2011 sales **declined 42.09%** compared to December 2010. workspace.default.sales_lines\n\n**Sales figures:**\n- December 2010: $748,957\n- December 2011: $433,686\n\n| dec_2010_sales | dec_2011_sales | percentage_change |\n| --- | --- | --- |\n| 748957.0199999774 | 433686.0100000171 | -42.09 |",
+ "queries": [
+  {
+   "sql": "\nWITH monthly_sales AS (\n  SELECT \n    YEAR(`invoice_time`) AS year,\n    MONTH(`invoice_time`) AS month,\n    SUM(`amount`) AS total_sales\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE (YEAR(`invoice_time`) = 2010 AND MONTH(`invoice_time`) = 12)\n     OR (YEAR(`invoice_time`) = 2011 AND MONTH(`invoice_time`) = 12)\n  GROUP BY YEAR(`invoice_time`), MONTH(`invoice_time`)\n)\nSELECT \n  MAX(CASE WHEN year = 2010 THEN total_sales END) AS dec_2010_sales,\n  MAX(CASE WHEN year = 2011 THEN total_sales END) AS dec_2011_sales,\n  ROUND(\n    ((MAX(CASE WHEN year = 2011 THEN total_sales END) - MAX(CASE WHEN year = 2010 THEN total_sales END)) \n    / MAX(CASE WHEN year = 2010 THEN total_sales END)) * 100, \n    2\n  ) AS percentage_change\nFROM monthly_sales\n",
+   "columns": [
+    "dec_2010_sales",
+    "dec_2011_sales",
+    "percentage_change"
+   ],
+   "rows": [
+    [
+     "748957.0199999774",
+     "433686.0100000171",
+     "-42.09"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "The result is copied from the table in the reply."
+}

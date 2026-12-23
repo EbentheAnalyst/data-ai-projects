@@ -1,0 +1,27 @@
+{
+ "n": 3,
+ "page": false,
+ "round": 1,
+ "q": 3,
+ "message": "Use the table workspace.default.sales_lines.\n\nWhich country outside the United Kingdom brought in the most sales in 2011, and how much?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:53:37+00:00",
+ "status": "completed",
+ "final_answer": "**Netherlands** brought in the most sales outside the United Kingdom in 2011, with **$275,877.06** in total sales. workspace.default.sales_lines",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  `country`,\n  SUM(`amount`) as total_sales\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2011\n  AND `country` != 'United Kingdom'\nGROUP BY `country`\nORDER BY total_sales DESC\nLIMIT 1\n",
+   "columns": [
+    "country",
+    "total_sales"
+   ],
+   "rows": [
+    [
+     "Netherlands",
+     "275877.05999999994"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "n": 69,
+ "page": true,
+ "round": 3,
+ "q": 9,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nWho was our biggest customer in 2010, and how much did they spend?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:06:20+00:00",
+ "status": "completed",
+ "final_answer": "**Customer 18102** was the biggest customer in 2010, spending **£305,580** (after returns).\n\nThe top five customers in 2010 were:\n\n| customer_id | total_sales |\n| --- | --- |\n| 18102 | 305580.20999999985 |\n| 14646 | 238410.1300000002 |\n| 14156 | 173496.22000000038 |\n| 14911 | 130152.5299999988 |\n| 13694 | 109887.0900000001 |\n| 17511 | 78633.18999999992 |\n| 15061 | 76369.90999999992 |\n| 16684 | 75837.24999999993 |\n| 13089 | 55334.95000000014 |\n| 16754 | 54692.82 |\n\nCustomer 18102 spent significantly more than the second-largest customer (14646 at £238,410), representing about 28% more spending.",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  `customer_id`,\n  SUM(`amount`) AS total_sales\nFROM `workspace`.`default`.`sales_lines`\nWHERE YEAR(`invoice_time`) = 2010\n  AND `line_type` IN ('product sale', 'product return')\n  AND `customer_id` IS NOT NULL\nGROUP BY `customer_id`\nORDER BY total_sales DESC\nLIMIT 10\n",
+   "columns": [
+    "customer_id",
+    "total_sales"
+   ],
+   "rows": [
+    [
+     "18102",
+     "305580.20999999985"
+    ],
+    [
+     "14646",
+     "238410.1300000002"
+    ],
+    [
+     "14156",
+     "173496.22000000038"
+    ],
+    [
+     "14911",
+     "130152.5299999988"
+    ],
+    [
+     "13694",
+     "109887.0900000001"
+    ],
+    [
+     "17511",
+     "78633.18999999992"
+    ],
+    [
+     "15061",
+     "76369.90999999992"
+    ],
+    [
+     "16684",
+     "75837.24999999993"
+    ],
+    [
+     "13089",
+     "55334.95000000014"
+    ],
+    [
+     "16754",
+     "54692.82"
+    ]
+   ],
+   "total_row_count": 10
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

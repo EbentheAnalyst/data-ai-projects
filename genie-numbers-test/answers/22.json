@@ -1,0 +1,30 @@
+{
+ "n": 22,
+ "page": false,
+ "round": 2,
+ "q": 10,
+ "message": "Use the table workspace.default.sales_lines.\n\nWhat percentage of our 2010 customers bought from us again in 2011?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T16:56:52+00:00",
+ "status": "completed",
+ "final_answer": "## Customer Retention: 2010 to 2011\n\n**62.74%** of 2010 customers made repeat purchases in 2011.\n\nOf the **4,289 customers** who purchased in 2010, **2,691 customers** returned to buy again in 2011. workspace.default.sales_lines\n\n| total_2010_customers | retained_customers | retention_percentage |\n| --- | --- | --- |\n| 4289 | 2691 | 62.74 |",
+ "queries": [
+  {
+   "sql": "\nWITH customers_2010 AS (\n  SELECT DISTINCT `customer_id`\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) = 2010\n),\ncustomers_2011 AS (\n  SELECT DISTINCT `customer_id`\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE YEAR(`invoice_time`) = 2011\n),\nretained_customers AS (\n  SELECT c2010.`customer_id`\n  FROM customers_2010 c2010\n  INNER JOIN customers_2011 c2011\n    ON c2010.`customer_id` = c2011.`customer_id`\n)\nSELECT \n  COUNT(DISTINCT c2010.`customer_id`) AS total_2010_customers,\n  COUNT(DISTINCT rc.`customer_id`) AS retained_customers,\n  ROUND(COUNT(DISTINCT rc.`customer_id`) * 100.0 / COUNT(DISTINCT c2010.`customer_id`), 2) AS retention_percentage\nFROM customers_2010 c2010\nLEFT JOIN retained_customers rc\n  ON c2010.`customer_id` = rc.`customer_id`\n",
+   "columns": [
+    "total_2010_customers",
+    "retained_customers",
+    "retention_percentage"
+   ],
+   "rows": [
+    [
+     "4289",
+     "2691",
+     "62.74"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Result copied from the table in the reply."
+}

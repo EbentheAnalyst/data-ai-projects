@@ -1,0 +1,51 @@
+{
+ "n": 50,
+ "page": true,
+ "round": 2,
+ "q": 2,
+ "message": "Use the table workspace.default.sales_lines.\n\n# How we measure sales\n\nOne page, agreed by finance and sales. Use these rules for every sales question.\n\n**The data**\n- The `sales_lines` table has one row for each line of an invoice. `amount` = quantity x unit price, in pounds. Returns are negative.\n- `line_type` says what each row is. Only \"product sale\" and \"product return\" rows are products.\n- The data ends on December 9, 2011.\n\n**What our words mean**\n- **Sales**: product amounts after returns. Returns count in the period they were recorded.\n- **Sales before returns**: \"product sale\" rows only.\n- **Order**: an invoice with at least one \"product sale\" row.\n- **Average order value**: sales before returns, divided by the number of orders.\n- **Return rate**: the value of returned products, divided by sales before returns.\n- **Customer**: a customer number with at least one order. Lines with no customer number count in sales but not in customer counts.\n\n**Rules for answering**\n- Never compare a part period with a full one. Compare the same days in each year.\n- If the data can't answer the question, say so and say what is missing. Don't estimate it.\n\nBy what percentage did our sales grow in November 2011 compared with November 2010?",
+ "attempt": 1,
+ "saved_at": "2026-12-23T17:02:31+00:00",
+ "status": "completed",
+ "final_answer": "## Sales grew 2.3% in November 2011\n\nSales in November 2011 were **£1,432,735**, compared to **£1,400,559** in November 2010, representing a **2.3% increase**. workspace.default.sales_lines\n\n| nov_2010_sales | nov_2011_sales | growth_percentage |\n| --- | --- | --- |\n| 1400559.2399998277 | 1432734.989999759 | 2.3 |\n\nThis calculation follows the agreed definition of sales: product amounts after returns, including both \"product sale\" and \"product return\" line types.",
+ "queries": [
+  {
+   "sql": "\nSELECT \n  YEAR(`invoice_time`) AS year,\n  MONTH(`invoice_time`) AS month,\n  SUM(`amount`) AS sales\nFROM `workspace`.`default`.`sales_lines`\nWHERE `line_type` IN ('product sale', 'product return')\n  AND YEAR(`invoice_time`) IN (2010, 2011)\n  AND MONTH(`invoice_time`) = 11\nGROUP BY YEAR(`invoice_time`), MONTH(`invoice_time`)\nORDER BY year\n",
+   "columns": [
+    "year",
+    "month",
+    "sales"
+   ],
+   "rows": [
+    [
+     "2010",
+     "11",
+     "1400559.2399998277"
+    ],
+    [
+     "2011",
+     "11",
+     "1432734.989999759"
+    ]
+   ],
+   "total_row_count": 2
+  },
+  {
+   "sql": "\nWITH monthly_sales AS (\n  SELECT \n    YEAR(`invoice_time`) AS year,\n    MONTH(`invoice_time`) AS month,\n    SUM(`amount`) AS sales\n  FROM `workspace`.`default`.`sales_lines`\n  WHERE `line_type` IN ('product sale', 'product return')\n    AND YEAR(`invoice_time`) IN (2010, 2011)\n    AND MONTH(`invoice_time`) = 11\n  GROUP BY YEAR(`invoice_time`), MONTH(`invoice_time`)\n)\nSELECT \n  MAX(CASE WHEN year = 2010 THEN sales END) AS nov_2010_sales,\n  MAX(CASE WHEN year = 2011 THEN sales END) AS nov_2011_sales,\n  ROUND(\n    ((MAX(CASE WHEN year = 2011 THEN sales END) - MAX(CASE WHEN year = 2010 THEN sales END)) \n    / MAX(CASE WHEN year = 2010 THEN sales END)) * 100, \n    2\n  ) AS growth_percentage\nFROM monthly_sales\n",
+   "columns": [
+    "nov_2010_sales",
+    "nov_2011_sales",
+    "growth_percentage"
+   ],
+   "rows": [
+    [
+     "1400559.2399998277",
+     "1432734.989999759",
+     "2.3"
+    ]
+   ],
+   "total_row_count": 1
+  }
+ ],
+ "note": "Results copied from the tables in the reply and Genie's progress steps."
+}
