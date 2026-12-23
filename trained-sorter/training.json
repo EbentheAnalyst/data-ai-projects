@@ -1,0 +1,17 @@
+[
+ {
+  "examples": 1000,
+  "wrong": 596,
+  "seconds": 5
+ },
+ {
+  "examples": 10000,
+  "wrong": 404,
+  "seconds": 25
+ },
+ {
+  "examples": 62409,
+  "wrong": 377,
+  "seconds": 125
+ }
+]
