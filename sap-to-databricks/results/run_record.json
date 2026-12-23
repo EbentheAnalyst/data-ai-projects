@@ -1,0 +1,86 @@
+{
+ "source": "Databricks query history (system.query.history) for December 23, 2026. Selected entries. Statements and messages are shortened, and the catalog and schema names are left out.",
+ "entries": [
+  {
+   "started_utc": "2026-12-23T19:05:14Z",
+   "duration_ms": 27194,
+   "status": "FINISHED",
+   "title": "The orders arrive",
+   "statement": "CREATE OR REFRESH STREAMING TABLE vbak_raw …",
+   "returned": null,
+   "note": "The first full copy of the order headers, read from the file with every column as text."
+  },
+  {
+   "started_utc": "2026-12-23T19:07:24Z",
+   "duration_ms": 24735,
+   "status": "FINISHED",
+   "title": "Only the newest version of each line is kept",
+   "statement": "CREATE OR REFRESH STREAMING TABLE vbap FLOW AUTO CDC …",
+   "returned": null,
+   "note": "The table that follows SAP's changes to the order lines."
+  },
+  {
+   "started_utc": "2026-12-23T19:08:20Z",
+   "duration_ms": 13813,
+   "status": "FAILED",
+   "title": "My first try at the order lines",
+   "statement": "CREATE OR REPLACE MATERIALIZED VIEW order_lines …",
+   "returned": "Table 'order_lines' has a user-specified schema that is incompatible with the schema inferred from its query.",
+   "note": "I had left out some column names. I added them and ran it again."
+  },
+  {
+   "started_utc": "2026-12-23T19:09:38Z",
+   "duration_ms": 26880,
+   "status": "FINISHED",
+   "title": "The order lines, with SAP's rules applied",
+   "statement": "CREATE OR REPLACE MATERIALIZED VIEW order_lines …",
+   "returned": "82,596 lines. January to November: 315,204,479.13",
+   "note": "The first copy only, before the changes arrived. The count and total come from a query run a minute later."
+  },
+  {
+   "started_utc": "2026-12-23T19:12:24Z",
+   "duration_ms": 23791,
+   "status": "FINISHED",
+   "title": "Five days of changes come in",
+   "statement": "REFRESH STREAMING TABLE vbap",
+   "returned": null,
+   "note": "The same table as before, refreshed with no new code."
+  },
+  {
+   "started_utc": "2026-12-23T19:13:24Z",
+   "duration_ms": 19869,
+   "status": "FINISHED",
+   "title": "The order lines catch up",
+   "statement": "REFRESH MATERIALIZED VIEW order_lines",
+   "returned": null,
+   "note": "The rules run again over the changed rows."
+  },
+  {
+   "started_utc": "2026-12-23T19:13:57Z",
+   "duration_ms": 1076,
+   "status": "FINISHED",
+   "title": "The check against the books",
+   "statement": "SELECT count(b.order_no) AS lines_in_books, count(o.order_no) AS lines_in_databricks, …",
+   "returned": "lines_in_books 83,576\nlines_in_databricks 83,576\nmissing 0\nextra 0\nlines_that_differ 0\nbooks_jan_nov 315,103,384.09\ndatabricks_jan_nov 315,103,384.09",
+   "note": "Every order line compared with the books, after the changes were in."
+  },
+  {
+   "started_utc": "2026-12-23T19:15:46Z",
+   "duration_ms": 13516,
+   "status": "FAILED",
+   "title": "The test with no US dollar rates",
+   "statement": "REFRESH MATERIALIZED VIEW order_lines",
+   "returned": "[EXPECTATION_VIOLATION.VERBOSITY_ALL] Flow 'order_lines' failed to meet the expectation. Violated expectations: 'has_rate'.",
+   "note": "This is the failure I wanted. The table refused to publish an order with no rate."
+  },
+  {
+   "started_utc": "2026-12-23T19:16:58Z",
+   "duration_ms": 18435,
+   "status": "FINISHED",
+   "title": "The rates are back",
+   "statement": "REFRESH MATERIALIZED VIEW order_lines",
+   "returned": null,
+   "note": "I restored the rates table to its earlier version and refreshed. The total matched the books again."
+  }
+ ]
+}

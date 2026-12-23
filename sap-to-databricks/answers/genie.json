@@ -1,0 +1,72 @@
+[
+ {
+  "question": "Using the data in workspace.sap_move, what were our net orders from January to November 2026, in Canadian dollars?",
+  "genie": "$315,103,384.09",
+  "books": "$315,103,384.09",
+  "matches": true,
+  "read_from": "net_orders"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, which country had the lowest net orders from January to November 2026, and how much was it in Canadian dollars?",
+  "genie": "Kuwait, $9,604,326.83",
+  "books": "Kuwait, $9,604,326.83",
+  "matches": true,
+  "read_from": "net_orders"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, what were Japan's net orders from January to November 2026, in Canadian dollars?",
+  "genie": "$57,932,359.15",
+  "books": "$57,932,359.15",
+  "matches": true,
+  "read_from": "net_orders"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, what were Japan's net orders from January to November 2026, in Japanese yen?",
+  "genie": "¥6,257,346,301",
+  "books": "¥6,257,346,301",
+  "matches": true,
+  "read_from": "order_lines"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, which product had the highest net orders from January to November 2026, and how much was it in Canadian dollars?",
+  "genie": "Juniper Lamp, $10,212,238.23",
+  "books": "Juniper Lamp, $10,212,238.23",
+  "matches": true,
+  "read_from": "net_orders"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, which month from January to November 2026 had the highest net orders, and how much was it in Canadian dollars?",
+  "genie": "November, $29,959,139.40",
+  "books": "November, $29,959,139.40",
+  "matches": true,
+  "read_from": "net_orders"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, how many sales orders did we take from January to November 2026, not counting returns and credits?",
+  "genie": "35,737",
+  "books": "35,737",
+  "matches": true,
+  "read_from": "net_orders"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, what were returns worth from January to November 2026, in Canadian dollars?",
+  "genie": "$18,566,954.03",
+  "books": "$18,566,954.03",
+  "matches": true,
+  "read_from": "net_orders"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, who were our top three customers by net orders from January to November 2026?",
+  "genie": "Bright Interiors 390, Union Retail 1352 and Union Hotels 845",
+  "books": "Bright Interiors 390, Union Retail 1352 and Union Hotels 845",
+  "matches": true,
+  "read_from": "net_orders"
+ },
+ {
+  "question": "Using the data in workspace.sap_move, how much did customers in Kuwait owe us on November 30, 2026, in Kuwaiti dinars?",
+  "genie": "KD 324,461.16",
+  "books": "KD 324,461.160",
+  "matches": true,
+  "read_from": "owed"
+ }
+]

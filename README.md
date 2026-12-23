@@ -11,6 +11,7 @@ Each project starts with a business question, tests the answer and says plainly 
 | [trained-sorter](trained-sorter/) | Should you train your own AI? | The ready-made AI in Databricks, with no examples, got 370 of 2,000 complaints wrong. A model trained on 62,409 got 377 wrong. Together they got 325 wrong. |
 | [costly-complaints](costly-complaints/) | Which customer complaint will cost you money? | Reading the top fifth finds about 40 of every 100 payouts, against 20 in any order. Claude, never shown a past result, did about as well as a model trained on 97,000 complaints. Adding it to that model helped only a little. |
 | [databricks-cost-owners](databricks-cost-owners/) | Who owns your Databricks bill? | Two pieces of SQL: one finds the spending nobody owns, the other shows each team only its own costs. All 11 checks passed on a small made-up bill. It hasn't run on a company's live bill. |
+| [sap-to-databricks](sap-to-databricks/) | What has to come with SAP data when you move it to Databricks? | Every row arrived, and a plain copy still showed sales 5.6 times too high. With SAP's rules written once in Databricks, all 83,576 order lines matched the books to the cent. The company is made up, and no SAP system was used. |
 
 ## Run a project
 
