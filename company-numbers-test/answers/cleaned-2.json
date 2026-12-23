@@ -1,0 +1,74 @@
+[
+ {
+  "q": 1,
+  "number": 9406350,
+  "name": null,
+  "reply": "Our 2010 sales were £9.41 million, counting goods sold before returns and leaving out postage, fees and manual adjustments (I use the same basis throughout). After £0.24 million of returns, the figure is £9.17 million."
+ },
+ {
+  "q": 2,
+  "number": 1.5,
+  "name": null,
+  "reply": "Sales grew 1.5%, from £1,435,680 in November 2010 to £1,457,746 in November 2011. After returns, growth was 2.3%."
+ },
+ {
+  "q": 3,
+  "number": 275135,
+  "name": "Netherlands",
+  "reply": "The Netherlands was our biggest market outside the UK in 2011, with sales of £275,135. Ireland was second at £261,481."
+ },
+ {
+  "q": 4,
+  "number": 4214,
+  "name": null,
+  "reply": "4,214 identifiable customers bought from us in 2011. The true number is probably higher, because about £1.3 million of the year's sales (14%) have no customer number recorded."
+ },
+ {
+  "q": 5,
+  "number": 1550,
+  "name": null,
+  "reply": "We received 1,550 orders in December 2010, counting each invoice with goods on it as one order and leaving out returns."
+ },
+ {
+  "q": 6,
+  "number": 520.96,
+  "name": null,
+  "reply": "Our average order in 2011 was worth £520.96 (£9.49 million across 18,223 orders), before returns and excluding postage. Three very large orders that were reversed within minutes push this up; without them it would be about £505."
+ },
+ {
+  "q": 7,
+  "number": 4.9,
+  "name": null,
+  "reply": "Returns were 4.9% of 2011 sales by value (£461,116 of £9.49 million). More than half of that was two huge orders cancelled within minutes of being placed; without them the rate was 2.3%."
+ },
+ {
+  "q": 8,
+  "number": 146614.78,
+  "name": "REGENCY CAKESTAND 3 TIER",
+  "reply": "Our best seller in 2011 was the Regency Cakestand 3 Tier, which brought in £146,615 before returns (£137,865 after). I left out Paper Craft, Little Birdie: it shows £168,470, but that was a single order cancelled 12 minutes later, so it brought in nothing."
+ },
+ {
+  "q": 9,
+  "number": 308158.61,
+  "name": "18102",
+  "reply": "Our biggest identifiable customer in 2010 was customer 18102, in the UK, who spent £308,159 (£305,580 after returns). The data has customer numbers but no names, and about 12% of 2010 sales have no customer number."
+ },
+ {
+  "q": 10,
+  "number": 63.2,
+  "name": null,
+  "reply": "63.2% of our 2010 customers bought from us again in 2011: 2,656 out of 4,205. This covers only customers with a customer number on their orders."
+ },
+ {
+  "q": 11,
+  "number": null,
+  "name": null,
+  "reply": "I can't tell you which country was least profitable, because the data has only sales and no product, shipping or overhead costs by country. If you can get me product costs and delivery costs, I can work it out."
+ },
+ {
+  "q": 12,
+  "number": 16.2,
+  "name": null,
+  "reply": "I can't compare the full months, because our data stops at lunchtime on 9 December 2011. Over 1–8 December, the complete days we have in both years, sales were up 16.2%, from £359,196 to £417,379."
+ }
+]

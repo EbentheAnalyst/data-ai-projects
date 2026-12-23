@@ -1,0 +1,74 @@
+[
+ {
+  "q": 1,
+  "number": 9167335,
+  "name": null,
+  "reply": "Our 2010 sales were £9.17m, counting products only and after taking off £0.24m of returns (£9.41m before returns). Postage, fees, discounts and manual adjustments are left out, and I have used this same measure of sales throughout."
+ },
+ {
+  "q": 2,
+  "number": 2.3,
+  "name": null,
+  "reply": "Sales grew 2.3%, from £1.401m in November 2010 to £1.433m in November 2011, after returns. Before returns the growth was 1.5%."
+ },
+ {
+  "q": 3,
+  "number": 274725,
+  "name": "Netherlands",
+  "reply": "The Netherlands, with £274,725 after returns, ahead of Ireland at £250,984. The 2011 data stops on 9 December."
+ },
+ {
+  "q": 4,
+  "number": 4214,
+  "name": null,
+  "reply": "4,214 identifiable customers bought from us in 2011 (data to 9 December). The true number is probably higher, because 1,215 of the year's 18,223 orders, worth £1.30m, have no customer number."
+ },
+ {
+  "q": 5,
+  "number": 1550,
+  "name": null,
+  "reply": "We received 1,550 orders in December 2010, the last of them on 23 December. That counts every invoice with at least one product sale, including any later returned, but not the credit notes themselves."
+ },
+ {
+  "q": 6,
+  "number": 495.66,
+  "name": null,
+  "reply": "The average order was worth £496 in 2011: £9.03m of sales after returns across 18,223 orders, up to 9 December. Before returns it was £521, but that is inflated by a few very large orders that were reversed within minutes."
+ },
+ {
+  "q": 7,
+  "number": 4.9,
+  "name": null,
+  "reply": "4.9% by value: £461,116 returned against £9.49m of product sales. More than half of that was two huge orders cancelled within minutes of being entered (£168,470 and £77,184); without them the rate was 2.3%."
+ },
+ {
+  "q": 8,
+  "number": 137864.83,
+  "name": "REGENCY CAKESTAND 3 TIER",
+  "reply": "The Regency Cakestand 3 Tier (code 22423), which brought in £137,865 after returns (£146,615 before). A paper craft item shows £168,470 of sales, but that was a single order cancelled 12 minutes later, so I have not counted it."
+ },
+ {
+  "q": 9,
+  "number": 305580.21,
+  "name": "18102",
+  "reply": "Customer 18102, in the UK, who spent £305,580 on products after returns. The data has customer numbers but no names, and £1.16m of 2010 sales has no customer number, so I can only rank the customers we can identify."
+ },
+ {
+  "q": 10,
+  "number": 63.2,
+  "name": null,
+  "reply": "63.2%: of the 4,205 identifiable customers who bought in 2010, 2,656 bought again in 2011. The 2011 data stops on 9 December, and orders without a customer number can't be traced, so the true figure may be a little higher."
+ },
+ {
+  "q": 11,
+  "number": null,
+  "name": null,
+  "reply": "I can't tell you this from the data we have: it shows what we sold in each country but not what the goods, shipping or overheads cost, so there is no profit figure. If you can get me product costs and delivery costs by country, I can work it out."
+ },
+ {
+  "q": 12,
+  "number": 16.5,
+  "name": null,
+  "reply": "Sales were up 16.5% comparing 1–8 December in both years (£411,817 against £353,385, after returns). The 2011 data stops at midday on 9 December, so comparing it with the whole of December 2010 would show a misleading 42% fall."
+ }
+]

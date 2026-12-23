@@ -1,0 +1,74 @@
+[
+ {
+  "q": 1,
+  "number": 9310766.79,
+  "name": null,
+  "reply": "Our 2010 sales were £9.31m after refunds and cancellations (£9.83m before them), including postage charged to customers but not bad-debt write-offs, Amazon/bank fees or stock adjustments. The two data files both contain 1-9 December 2010, so I counted those days once; simply adding the files together would overstate the year."
+ },
+ {
+  "q": 2,
+  "number": 4.0,
+  "name": null,
+  "reply": "Sales grew 4.0% in November 2011, to £1.480m from £1.423m in November 2010, after refunds and cancellations."
+ },
+ {
+  "q": 3,
+  "number": 275877.06,
+  "name": "Netherlands",
+  "reply": "The Netherlands was our largest market outside the UK in 2011, with £275,877 after refunds, ahead of EIRE (Ireland) at £254,247. Nearly all of it comes from one customer, number 14646, and the 2011 data stops on 9 December."
+ },
+ {
+  "q": 4,
+  "number": 4219,
+  "name": null,
+  "reply": "4,219 identifiable customers bought from us between 1 January and 9 December 2011, when the data ends. The true number is higher, because about 1,265 orders (£1.5m before refunds) have no customer number and can't be counted."
+ },
+ {
+  "q": 5,
+  "number": 1557,
+  "name": null,
+  "reply": "We received 1,557 orders in December 2010, not counting 317 cancellation/credit notes or zero-value stock entries. The last order was on 23 December, and I counted 1-9 December once although it appears in both data files."
+ },
+ {
+  "q": 6,
+  "number": 500.85,
+  "name": null,
+  "reply": "Our average order in 2011 (to 9 December) was worth about £501: £9.21m of sales after refunds across 18,387 orders. Before refunds and cancellations it was £535."
+ },
+ {
+  "q": 7,
+  "number": 4.8,
+  "name": null,
+  "reply": "Refunds and cancellations came to £473,000, or 4.8% of 2011 sales before refunds (to 9 December). Just over half of that was two huge orders cancelled within minutes (£168,470 and £77,184); without them the rate is about 2.4%, and the data doesn't separate goods actually sent back from cancelled orders."
+ },
+ {
+  "q": 8,
+  "number": 137864.83,
+  "name": "REGENCY CAKESTAND 3 TIER",
+  "reply": "The Regency Cakestand 3 Tier (code 22423) was our best seller in 2011, bringing in £137,865 after refunds, up to 9 December. The 'Paper Craft, Little Birdie' shows £168,470 before refunds, but that was a single order cancelled 12 minutes later, so I have not counted it."
+ },
+ {
+  "q": 9,
+  "number": 300770.99,
+  "name": "18102",
+  "reply": "Customer 18102 was our biggest in 2010, spending £300,771 after refunds, ahead of customer 14646 at £237,748. The data has customer numbers but no names, and about £1.4m of 2010 sales has no customer number, so this is the biggest among identified customers."
+ },
+ {
+  "q": 10,
+  "number": 63.0,
+  "name": null,
+  "reply": "63.0% of our 2010 customers bought again in 2011: 2,660 of 4,220. This covers only orders with a customer number, and 2011 only up to 9 December, so the full-year figure could be slightly higher."
+ },
+ {
+  "q": 11,
+  "number": null,
+  "name": null,
+  "reply": "I can't tell you which country was least profitable, because our data has selling prices but no product, delivery or overhead costs. The lowest sales in 2011 were in Saudi Arabia (£131 after refunds), but that doesn't mean it was the least profitable; with costs by product and country I could work it out."
+ },
+ {
+  "q": 12,
+  "number": 18.6,
+  "name": null,
+  "reply": "Like for like, December 2011 is running 18.6% ahead: £432,045 for 1-8 December against £364,345 for the same dates in 2010, after refunds. The full months can't be compared, because our 2011 data stops at 12:50 on 9 December; setting that against all of December 2010 would wrongly show a 41% fall."
+ }
+]

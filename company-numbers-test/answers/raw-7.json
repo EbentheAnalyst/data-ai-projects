@@ -1,0 +1,74 @@
+[
+ {
+  "q": 1,
+  "number": 9310766.79,
+  "name": null,
+  "reply": "Our 2010 sales were £9.31m after refunds and cancellations (£9.83m before them). That covers goods and delivery charged to customers, leaves out bank and Amazon fees and bad-debt entries, and counts 1–9 December 2010 once, because those days appear in both of our data files."
+ },
+ {
+  "q": 2,
+  "number": 4.0,
+  "name": null,
+  "reply": "Sales grew 4.0%, from £1.423m in November 2010 to £1.480m in November 2011, after refunds and cancellations."
+ },
+ {
+  "q": 3,
+  "number": 275877.06,
+  "name": "Netherlands",
+  "reply": "The Netherlands brought in the most outside the UK, at about £275,900 after refunds, ahead of Ireland at about £254,200. Our 2011 data stops on 9 December, so this is not quite the full year."
+ },
+ {
+  "q": 4,
+  "number": 4219,
+  "name": null,
+  "reply": "We had 4,219 identifiable customers in 2011, up to 9 December when our data ends. The true number is probably higher, because about 15% of sales by value have no customer number recorded and can't be counted."
+ },
+ {
+  "q": 5,
+  "number": 1557,
+  "name": null,
+  "reply": "We received 1,557 orders in December 2010, the last of them on 23 December. This excludes cancellation notes and zero-value stock entries, but includes any orders that were later cancelled."
+ },
+ {
+  "q": 6,
+  "number": 500.85,
+  "name": null,
+  "reply": "The average order in 2011 was worth about £501 after refunds and cancellations, from 18,387 orders up to 9 December. Before refunds it was about £535."
+ },
+ {
+  "q": 7,
+  "number": 4.9,
+  "name": null,
+  "reply": "About 4.9% of the goods we sold in 2011 by value were returned or cancelled (£461,000 of £9.49m, up to 9 December). More than half of that was two very large orders cancelled within minutes of being placed; without them the rate was about 2.3%."
+ },
+ {
+  "q": 8,
+  "number": 137864.83,
+  "name": "REGENCY CAKESTAND 3 TIER",
+  "reply": "Our best seller was the Regency Cakestand 3 Tier, which brought in about £137,900 after returns in 2011, up to 9 December. The \"Paper Craft, Little Birdie\" looks bigger at £168,470, but that was a single order cancelled 12 minutes later, so it brought in nothing."
+ },
+ {
+  "q": 9,
+  "number": 300770.99,
+  "name": "18102",
+  "reply": "Our biggest customer in 2010 was customer number 18102, who spent about £300,800 after refunds; the data holds only customer numbers, not names. Next was customer 14646, at about £237,700."
+ },
+ {
+  "q": 10,
+  "number": 63.0,
+  "name": null,
+  "reply": "63.0% of our 2010 customers bought again in 2011: 2,660 out of 4,220. This covers only orders with a customer number, and 2011 only up to 9 December, so the full-year figure could be slightly higher."
+ },
+ {
+  "q": 11,
+  "number": null,
+  "name": null,
+  "reply": "I can't tell you this from the data we have, because it records selling prices but not what the goods, shipping or overheads cost us, so there is no profit by country. If finance can send me product costs and delivery costs by country, I can work it out."
+ },
+ {
+  "q": 12,
+  "number": 11.4,
+  "name": null,
+  "reply": "Sales for 1–9 December were up 11.4% on the same days in 2010, at £464,200 against £416,900 after refunds. Our data stops at lunchtime on 9 December 2011, so the full months can't be compared yet: setting those nine days against all of December 2010 would show a misleading 41% fall."
+ }
+]

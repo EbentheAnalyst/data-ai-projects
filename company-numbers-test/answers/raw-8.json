@@ -1,0 +1,74 @@
+[
+ {
+  "q": 1,
+  "number": 9330000.46,
+  "name": null,
+  "reply": "Our 2010 sales were £9.33m, net of returns and including postage charged to customers; that leaves out bookkeeping lines such as bad debt, marketplace fees, manual adjustments and discounts. The two data files both contain 1-9 December 2010, so I counted those days once; before returns the figure is £9.57m."
+ },
+ {
+  "q": 2,
+  "number": 3.9,
+  "name": null,
+  "reply": "November sales grew 3.9%, from £1.425m in 2010 to £1.480m in 2011, net of returns."
+ },
+ {
+  "q": 3,
+  "number": 276189.06,
+  "name": "Netherlands",
+  "reply": "The Netherlands was our biggest market outside the UK in 2011, at £276,189 net of returns, ahead of Ireland at £255,809. The data for 2011 stops on 9 December."
+ },
+ {
+  "q": 4,
+  "number": 4214,
+  "name": null,
+  "reply": "4,214 identifiable customers bought from us in 2011 (to 9 December, when the data ends). The true number is probably higher, because another 1,239 orders have no customer number recorded."
+ },
+ {
+  "q": 5,
+  "number": 1553,
+  "name": null,
+  "reply": "We received 1,553 orders in December 2010, not counting cancellations; the last was on 23 December. The first nine days appear in both data files, and I counted them once."
+ },
+ {
+  "q": 6,
+  "number": 507.29,
+  "name": null,
+  "reply": "Our average order was worth £507 in 2011 (to 9 December), net of returns, across 18,299 orders. Before returns it was £533."
+ },
+ {
+  "q": 7,
+  "number": 4.8,
+  "name": null,
+  "reply": "Returns and cancellations came to 4.8% of 2011 sales by value: £473,000 against £9.76m sold before returns (to 9 December). Just over half of that was two very large orders cancelled within minutes of being placed (£168,470 and £77,184); without them the rate is 2.4%."
+ },
+ {
+  "q": 8,
+  "number": 137864.83,
+  "name": "REGENCY CAKESTAND 3 TIER",
+  "reply": "The Regency Cakestand 3 Tier was our best seller in 2011, bringing in £137,865 net of returns (to 9 December). Paper Craft Little Birdie shows a bigger figure before returns, but that was a single £168,470 order cancelled 12 minutes later."
+ },
+ {
+  "q": 9,
+  "number": 305580.21,
+  "name": "18102",
+  "reply": "Customer 18102 was our biggest in 2010, spending £305,580 net of returns; the data has customer numbers but no names. About £1.27m of 2010 sales has no customer number, so this ranking covers identified customers only."
+ },
+ {
+  "q": 10,
+  "number": 63.1,
+  "name": null,
+  "reply": "63.1% of our 2010 customers bought again in 2011: 2,656 of 4,206. This covers only orders with a customer number, and 2011 only up to 9 December."
+ },
+ {
+  "q": 11,
+  "number": null,
+  "name": null,
+  "reply": "I can't tell you which country was least profitable, because the data has selling prices but no product, delivery or overhead costs. If you can get me cost figures by product and shipping costs by country, I can work it out."
+ },
+ {
+  "q": 12,
+  "number": 11.2,
+  "name": null,
+  "reply": "We can't compare the full months because our data stops on 9 December 2011, but for 1-9 December sales were up 11.2%, from £417,000 in 2010 to £464,000 in 2011, net of returns. Setting those nine days against all of December 2010 (£790,000) would wrongly show a 41% fall."
+ }
+]

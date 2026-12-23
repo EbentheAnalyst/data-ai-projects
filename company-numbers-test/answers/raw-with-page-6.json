@@ -1,0 +1,74 @@
+[
+ {
+  "q": 1,
+  "number": 9167334.85,
+  "name": null,
+  "reply": "Our total sales in 2010 were £9,167,335, after returns and excluding postage, fees and other non-product lines."
+ },
+ {
+  "q": 2,
+  "number": 2.3,
+  "name": null,
+  "reply": "Sales grew 2.3% in November 2011, to £1,432,735 from £1,400,559 in November 2010."
+ },
+ {
+  "q": 3,
+  "number": 274725.06,
+  "name": "Netherlands",
+  "reply": "The Netherlands brought in the most outside the UK in 2011, with sales of £274,725. Ireland was second with £250,984. The 2011 data runs to December 9."
+ },
+ {
+  "q": 4,
+  "number": 4214,
+  "name": null,
+  "reply": "4,214 customers bought from us in 2011, up to December 9 when the data ends. This leaves out orders with no customer number, so the true figure may be higher."
+ },
+ {
+  "q": 5,
+  "number": 1550,
+  "name": null,
+  "reply": "We received 1,550 orders in December 2010."
+ },
+ {
+  "q": 6,
+  "number": 520.96,
+  "name": null,
+  "reply": "Our average order value in 2011 was £520.96, before returns. Two very large orders that were cancelled the same day (£168,470 and £77,184) push this up; without them it would be £507.54."
+ },
+ {
+  "q": 7,
+  "number": 4.9,
+  "name": null,
+  "reply": "4.9% of our 2011 sales by value was returned (£461,116 of £9,493,501). More than half of that was two very large orders cancelled the same day; without them the rate would be 2.3%."
+ },
+ {
+  "q": 8,
+  "number": 137864.83,
+  "name": "REGENCY CAKESTAND 3 TIER",
+  "reply": "Our best seller in 2011 was the Regency Cakestand 3 Tier (code 22423), which brought in £137,865 after returns, up to December 9 when the data ends."
+ },
+ {
+  "q": 9,
+  "number": 305580.21,
+  "name": "18102",
+  "reply": "Our biggest customer in 2010 was customer number 18102, in the UK, who spent £305,580 after returns. The data has no customer names, and about £1.15 million of 2010 sales has no customer number, so it can't be credited to anyone."
+ },
+ {
+  "q": 10,
+  "number": 63.2,
+  "name": null,
+  "reply": "63.2% of our 2010 customers bought from us again in 2011: 2,656 of 4,205. The 2011 data stops at December 9, so any who came back later that month are not counted."
+ },
+ {
+  "q": 11,
+  "number": null,
+  "name": null,
+  "reply": "I can't tell you which country was least profitable, because our data has sales but no costs. I would need product costs, plus delivery and other costs by country, to work it out."
+ },
+ {
+  "q": 12,
+  "number": 9.7,
+  "name": null,
+  "reply": "December 2011 sales are up 9.7% on the same days last year: £441,367 for December 1 to 9, against £402,364 for December 1 to 9, 2010. The 2011 data stops at 12:50pm on December 9, so the last day is incomplete and the comparison slightly understates growth."
+ }
+]

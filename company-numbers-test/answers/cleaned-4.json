@@ -1,0 +1,74 @@
+[
+ {
+  "q": 1,
+  "number": 9406350,
+  "name": null,
+  "reply": "Our 2010 sales were £9.41m (£9,406,350). That is the value of products sold, before £239,015 of returns and excluding postage, fees and manual adjustments."
+ },
+ {
+  "q": 2,
+  "number": 1.5,
+  "name": null,
+  "reply": "Sales grew 1.5% in November 2011, to £1,457,746 from £1,435,680 in November 2010. That is product sales before returns; after returns the growth was 2.3%."
+ },
+ {
+  "q": 3,
+  "number": 275134.9,
+  "name": "Netherlands",
+  "reply": "The Netherlands was our biggest market outside the UK in 2011, with product sales of £275,135 before returns, ahead of Ireland at £261,481. Almost all of it (£270,561) came from one customer, number 14646, and the 2011 data stops on 9 December."
+ },
+ {
+  "q": 4,
+  "number": 4214,
+  "name": null,
+  "reply": "4,214 identifiable customers bought from us in 2011 (data to 9 December). The true number is probably higher, because 1,215 of the year's 18,223 orders have no customer number and can't be counted."
+ },
+ {
+  "q": 5,
+  "number": 1550,
+  "name": null,
+  "reply": "We received 1,550 product orders in December 2010. That counts each sales invoice once and leaves out returns and invoices with no products on them; the last order was on 23 December."
+ },
+ {
+  "q": 6,
+  "number": 505.43,
+  "name": null,
+  "reply": "Our average order value in 2011 was about £505, based on product sales before returns, to 9 December. I left out three orders totalling £284,623 that look like keying mistakes, as each was reversed within 16 minutes; with them in, the average would be £521."
+ },
+ {
+  "q": 7,
+  "number": 2.3,
+  "name": null,
+  "reply": "About 2.3% of our 2011 sales by value was returned (£215,463, data to 9 December). The unadjusted figure is 4.9%, but over half of those returns are two huge orders, £168,470 and £77,184, that were cancelled within 16 minutes and look like keying mistakes, so I left them out."
+ },
+ {
+  "q": 8,
+  "number": 146614.78,
+  "name": "REGENCY CAKESTAND 3 TIER",
+  "reply": "Our best seller in 2011 was the Regency Cakestand 3 Tier, which brought in £146,615 before returns (£137,865 after), with data to 9 December. The raw data puts 'Paper Craft, Little Birdie' first at £168,470, but that was a single order cancelled 12 minutes later, so it brought in nothing."
+ },
+ {
+  "q": 9,
+  "number": 308158.61,
+  "name": "18102",
+  "reply": "Our biggest identifiable customer in 2010 was number 18102, in the UK, who spent £308,159 before returns (£305,580 after). About 12% of the year's sales have no customer number, so I can't see who was behind those."
+ },
+ {
+  "q": 10,
+  "number": 63.2,
+  "name": null,
+  "reply": "63.2% of our 2010 customers bought from us again in 2011: 2,656 out of 4,205. This covers only customers with a customer number, and 2011 only up to 9 December, so the final figure may be slightly higher."
+ },
+ {
+  "q": 11,
+  "number": null,
+  "name": null,
+  "reply": "I can't tell you which country was least profitable, because the data has sales and prices but no product, delivery or overhead costs by country. If finance can send me product costs and shipping costs for 2011, I can work it out; the lowest-selling country wouldn't necessarily be the least profitable."
+ },
+ {
+  "q": 12,
+  "number": 17.7,
+  "name": null,
+  "reply": "December 2011 is running about 17.7% ahead of last year, but our data stops at 12:50 on 9 December, so this compares sales up to that point in each year: £447,024 against £379,727. It leaves out a £168,470 order cancelled within 12 minutes; setting the part-month against all of December 2010 would show a misleading 21% fall."
+ }
+]

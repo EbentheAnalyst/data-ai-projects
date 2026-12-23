@@ -1,0 +1,74 @@
+[
+ {
+  "q": 1,
+  "number": 9307750.38,
+  "name": null,
+  "reply": "Our 2010 sales were £9.31m after taking off returns and cancellations (£9.83m before), leaving out bookkeeping entries such as bad debt, bank charges and Amazon fees. The two data files both contain 1–9 December 2010, so I counted those days once; simply adding the files up would overstate the year."
+ },
+ {
+  "q": 2,
+  "number": 4.0,
+  "name": null,
+  "reply": "Sales grew 4.0%, from £1.423m in November 2010 to £1.480m in November 2011, after returns and cancellations. Before returns the growth was 3.1%."
+ },
+ {
+  "q": 3,
+  "number": 275877.06,
+  "name": "Netherlands",
+  "reply": "The Netherlands, at £275,877 after returns, ahead of Ireland at £254,247. The 2011 data stops on 9 December, so this is not quite a full year."
+ },
+ {
+  "q": 4,
+  "number": 4219,
+  "name": null,
+  "reply": "4,219 identifiable customers bought from us in 2011 (to 9 December, when the data ends). The true number is probably higher, because 1,267 of the year's 18,389 orders have no customer number and can't be counted."
+ },
+ {
+  "q": 5,
+  "number": 1557,
+  "name": null,
+  "reply": "We received 1,557 orders in December 2010, the last of them on 23 December. That excludes cancellation notes and bookkeeping entries, and counts once the 1–9 December orders that appear in both data files."
+ },
+ {
+  "q": 6,
+  "number": 534.64,
+  "name": null,
+  "reply": "The average order was worth £534.64 when placed, across 18,389 orders from 1 January to 9 December 2011. After returns and cancellations it comes down to £500.64."
+ },
+ {
+  "q": 7,
+  "number": 4.9,
+  "name": null,
+  "reply": "About 4.9% of the value of products sold in 2011 was returned or cancelled (£461,000 of £9.49m, to 9 December). More than half of that was two very large orders cancelled within minutes of being placed (£168,470 and £77,184); without them the rate is about 2.3%."
+ },
+ {
+  "q": 8,
+  "number": 137864.83,
+  "name": "REGENCY CAKESTAND 3 TIER",
+  "reply": "The Regency Cakestand 3 Tier, which brought in £137,865 after returns (to 9 December 2011). Paper Craft Little Birdie looks bigger at £168,470, but that was a single order cancelled minutes later, so it earned nothing."
+ },
+ {
+  "q": 9,
+  "number": 300770.99,
+  "name": "18102",
+  "reply": "Customer 18102, who spent £300,771 after returns and credits (£308,159 before); the data has customer numbers but no names. About £1.4m of 2010 sales have no customer number, so I can't rule out a bigger buyer among those."
+ },
+ {
+  "q": 10,
+  "number": 63.0,
+  "name": null,
+  "reply": "63.0%: of the 4,220 identifiable customers who bought in 2010, 2,660 bought again in 2011. The 2011 data stops on 9 December and orders without a customer number can't be matched, so the true figure may be slightly higher."
+ },
+ {
+  "q": 11,
+  "number": null,
+  "name": null,
+  "reply": "I can't tell you this from the data we have: it records selling prices and quantities but no product, delivery or overhead costs, so there is no profit by country. If finance can supply product costs and shipping costs by country, I can work it out."
+ },
+ {
+  "q": 12,
+  "number": 11.4,
+  "name": null,
+  "reply": "Up 11.4% like for like: £464,194 for 1–9 December 2011 against £416,812 for the same nine days of 2010, after returns. Our data stops at midday on 9 December 2011, so comparing with all of December 2010 would show a misleading 41% fall."
+ }
+]
