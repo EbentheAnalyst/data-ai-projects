@@ -1,0 +1,14 @@
+{
+  "ran_on": "Databricks SQL 2026.49, Databricks Free Edition, 2026-12-23",
+  "data": "made up: 11 bill lines and 5 prices in test/made_up_bill.sql",
+  "by_owner": [
+    {"cost_owner": "UNOWNED", "list_cost": 500, "percent_of_bill": 33.3, "unpriced_usage": 0},
+    {"cost_owner": "marketing", "list_cost": 500, "percent_of_bill": 33.3, "unpriced_usage": 0},
+    {"cost_owner": "finance", "list_cost": 300, "percent_of_bill": 20.0, "unpriced_usage": 0},
+    {"cost_owner": "sales", "list_cost": 200, "percent_of_bill": 13.3, "unpriced_usage": 500}
+  ],
+  "totals": {"report": 1500, "without_price_dates": 1900, "without_corrections": 1700},
+  "checks_passed": 11,
+  "checks": 11,
+  "real_billing_tables": "Both queries ran without error. The tables are empty in Free Edition, so they returned no rows."
+}

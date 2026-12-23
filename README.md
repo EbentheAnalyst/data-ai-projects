@@ -1,12 +1,13 @@
 # Data and AI projects
 
-Each project starts with a business question, tests the answer on public data and says plainly what the result does and doesn't prove. Every folder has its own code, tests and results.
+Each project starts with a business question, tests the answer and says plainly what the result does and doesn't prove. Every folder has its own code, tests and results.
 
 | Project | Question | What I found |
 |---|---|---|
 | [who-to-contact](who-to-contact/) | Which customers act **because** you contacted them? | If emailing everyone brings 100 extra visits, emailing the right 55% still brings about 91. The usual model's 55% brings about 65. A simple rule did as well as the model. |
 | [company-numbers-test](company-numbers-test/) | Can you trust AI with your company's numbers? | Working from the data alone, Claude matched the company's answer about two times in three. With one page of definitions, it matched every time. |
 | [costly-complaints](costly-complaints/) | Which customer complaint will cost you money? | Reading the top fifth finds about 40 of every 100 payouts, against 20 in any order. Claude, never shown a past result, did about as well as a model trained on 97,000 complaints. Adding it to that model helped only a little. |
+| [databricks-cost-owners](databricks-cost-owners/) | Who owns your Databricks bill? | Two pieces of SQL: one finds the spending nobody owns, the other shows each team only its own costs. All 11 checks passed on a small made-up bill. It hasn't run on a company's live bill. |
 
 ## Run a project
 
@@ -14,4 +15,4 @@ Open its folder and follow the README there. Each project lists its own requirem
 
 ## Data
 
-The projects use public data only and no client work. The data files are not stored here. Each README says where the data comes from.
+The projects use public or made-up data only and no client work. The data files are not stored here. Each README says where the data comes from.
