@@ -13,6 +13,7 @@ Each project starts with a business question, tests the answer and says plainly 
 | [costly-complaints](costly-complaints/) | Which customer complaint will cost you money? | Reading the top fifth finds about 40 of every 100 payouts, against 20 in any order. Claude, never shown a past result, did about as well as a model trained on 97,000 complaints. Adding it to that model helped only a little. |
 | [databricks-cost-owners](databricks-cost-owners/) | Who owns your Databricks bill? | Two pieces of SQL: one finds the spending nobody owns, the other shows each team only its own costs. All 11 checks passed on a small made-up bill. It hasn't run on a company's live bill. |
 | [sap-to-databricks](sap-to-databricks/) | What has to come with SAP data when you move it to Databricks? | Every row arrived, and a plain copy still showed sales 5.6 times too high. With SAP's rules written once in Databricks, all 83,576 order lines matched the books to the cent. The company is made up, and no SAP system was used. |
+| [answer-trace](answer-trace/) | Would you sign your name under that AI answer? | Every one of 28 Databricks Genie answers traced back to the lines in the public file it came from. One average had two fair meanings and came back as two figures. With one written definition, it was the same five times out of five. |
 
 ## Run a project
 

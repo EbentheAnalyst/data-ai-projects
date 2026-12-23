@@ -1,0 +1,9 @@
+{
+ "q1_total": "4919522716.40", "q2_claims": "48833", "q3_no_payment": "9638",
+ "q4_average_gross": "110066.29", "q4_average_net": "100686.11", "q4_average_agreed": "125444.70",
+ "q5_lee_county": "3390296317.51", "q6_helene_florida": "6502220251.68", "q7_largest": "10841476.93",
+ "q8_idalia_paid": "88.48", "q9_milton_contents": "119127497.95", "q10_paid_2026": "579",
+ "ian_blank": "4137", "ian_zero": "5488", "ian_paid": "39208",
+ "rows_checked_against_source": "134132", "rows_that_differ": "0",
+ "replay": {"signed": "125444.70", "after_made_up_update": "125457.46", "from_old_version": "125444.70", "from_kept_rows": "125444.70", "claims_changed": "50"}
+}

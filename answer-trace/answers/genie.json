@@ -1,0 +1,254 @@
+[
+ {
+  "order": 1,
+  "question": 1,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "$4.92 billion has been paid on Hurricane Ian flood claims across 48,833 claims.\n\n- Building claims: $4.38 billion (89% of total)\n- Contents claims: $533 million (11% of total)\n- Increased Cost of Compliance: $5.0 million (<1% of total)",
+  "query": "SELECT \n  COUNT(*) AS total_claims,\n  SUM(`amount_paid_on_building_claim`) AS building_payments,\n  SUM(`amount_paid_on_contents_claim`) AS contents_payments,\n  SUM(`amount_paid_on_increased_cost_of_compliance_claim`) AS icc_payments,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS total_paid\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 2,
+  "question": 1,
+  "asked_on": "table",
+  "attempt": 2,
+  "answer": "$4.92 billion has been paid on Hurricane Ian flood claims across 48,833 claims.\n\n- Building claims: $4.38 billion (89% of total)\n- Contents claims: $533 million (11% of total)\n- Increased Cost of Compliance: $5.0 million (<1% of total)\n\nThe vast majority of payments went toward building damage, with contents and compliance costs representing a smaller portion of the total payout.",
+  "query": "SELECT \n  `flood_event`,\n  COUNT(*) as total_claims,\n  SUM(`amount_paid_on_building_claim`) as total_building_payments,\n  SUM(`amount_paid_on_contents_claim`) as total_contents_payments,\n  SUM(`amount_paid_on_increased_cost_of_compliance_claim`) as total_icc_payments,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) as total_paid\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY `flood_event`",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 3,
+  "question": 1,
+  "asked_on": "table",
+  "attempt": 3,
+  "answer": "$4.92 billion has been paid on Hurricane Ian flood claims across 48,833 claims.\n\n- Building claims: $4.38 billion (89% of total)\n- Contents claims: $533 million (11% of total)\n- Increased Cost of Compliance: $5.0 million (<1% of total)",
+  "query": "SELECT \n  `flood_event`,\n  COUNT(*) as total_claims,\n  SUM(`amount_paid_on_building_claim`) as total_building_payments,\n  SUM(`amount_paid_on_contents_claim`) as total_contents_payments,\n  SUM(`amount_paid_on_increased_cost_of_compliance_claim`) as total_icc_payments,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) as total_paid\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY `flood_event`",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 4,
+  "question": 1,
+  "asked_on": "table",
+  "attempt": 4,
+  "answer": "$4.92 billion has been paid on Hurricane Ian flood claims across 48,833 claims.\n\nBuilding claims accounted for $4.38 billion (89%), contents claims for $533 million (11%), and increased cost of compliance claims for $5 million (0.1%).",
+  "query": "SELECT \n  COUNT(*) AS total_claims,\n  SUM(`amount_paid_on_building_claim`) AS total_building_paid,\n  SUM(`amount_paid_on_contents_claim`) AS total_contents_paid,\n  SUM(`amount_paid_on_increased_cost_of_compliance_claim`) AS total_icc_paid,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS total_paid\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 5,
+  "question": 1,
+  "asked_on": "table",
+  "attempt": 5,
+  "answer": "$4.92 billion has been paid on Hurricane Ian flood claims across 48,833 claims.\n\n- Building claims: $4.38 billion (89% of total)\n- Contents claims: $533 million (11% of total)\n- Increased Cost of Compliance: $5.0 million (<1% of total)",
+  "query": "SELECT \n  `flood_event`,\n  COUNT(*) as total_claims,\n  SUM(`amount_paid_on_building_claim`) as total_building_payments,\n  SUM(`amount_paid_on_contents_claim`) as total_contents_payments,\n  SUM(`amount_paid_on_increased_cost_of_compliance_claim`) as total_icc_payments,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) as total_paid\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY `flood_event`",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 6,
+  "question": 2,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "48,833 Hurricane Ian claims were received.",
+  "query": "SELECT COUNT(*) AS hurricane_ian_claims\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": null
+ },
+ {
+  "order": 7,
+  "question": 3,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "9,638 Hurricane Ian claims were closed without any payment.\n\nThis represents 19.7% of all Hurricane Ian claims in the dataset. Out of 48,833 total Hurricane Ian claims, 39,195 received some form of payment while 9,638 received no payment across building, contents, or increased cost of compliance categories.",
+  "query": "SELECT \n  COUNT(*) as claims_closed_without_payment\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'\n  AND COALESCE(`net_building_payment_amount`, 0) = 0\n  AND COALESCE(`net_contents_payment_amount`, 0) = 0\n  AND COALESCE(`net_icc_payment_amount`, 0) = 0",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 8,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "The average payment per Hurricane Ian claim was $110,066.\n\nThis average is based on 48,833 total Hurricane Ian claims with combined payments of $4.92 billion across building damage, contents damage, and increased cost of compliance (ICC) payments.",
+  "query": "SELECT \n  AVG(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 9,
+  "question": 5,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "Lee County, Florida had the highest total payments for Hurricane Ian at $3.39 billion.\n\nThis represents the combined total of building, contents, and increased cost of compliance (ICC) payments across all claims in the county. Lee County's total was more than 3.5 times higher than the second-highest county (Collier County, $923 million).",
+  "query": "SELECT \n  `county_code`,\n  SUM(COALESCE(`net_building_payment_amount`, 0) + \n      COALESCE(`net_contents_payment_amount`, 0) + \n      COALESCE(`net_icc_payment_amount`, 0)) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY `county_code`\nORDER BY total_payments DESC\nLIMIT 10",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 10,
+  "question": 6,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "$6.50 billion has been paid on Hurricane Helene claims in Florida across 54,682 claims.\n\n- Building claims: $5.69 billion (87.5%)\n- Contents claims: $800 million (12.3%)\n- Increased Cost of Compliance: $10.6 million (0.2%)",
+  "query": "SELECT \n  SUM(`net_building_payment_amount`) AS total_building_payments,\n  SUM(`net_contents_payment_amount`) AS total_contents_payments,\n  SUM(`net_icc_payment_amount`) AS total_icc_payments,\n  SUM(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS total_paid,\n  COUNT(*) AS claim_count\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Helene'\n  AND `state` = 'FL'",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 11,
+  "question": 7,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "The largest payment on a single Hurricane Ian claim was $10,841,476.93.\n\nThis claim (ID 11758186) was in Florida (county code 12071) with a loss date of September 28, 2022. The payment consisted of:\n- Building claim: $10,741,476.93\n- Contents claim: $100,000.00\n- Increased Cost of Compliance: $0.00",
+  "query": "SELECT \n  `claim_id`,\n  `state`,\n  `county_code`,\n  `date_of_loss`,\n  `amount_paid_on_building_claim`,\n  `amount_paid_on_contents_claim`,\n  `amount_paid_on_increased_cost_of_compliance_claim`,\n  (`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS total_payment\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'\nORDER BY total_payment DESC\nLIMIT 1",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 12,
+  "question": 8,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "88.48% of Hurricane Idalia claims received a payment.\n\nOut of 5,522 total Hurricane Idalia claims, 4,886 received at least one payment (building, contents, or increased cost of compliance).",
+  "query": "SELECT \n  COUNT(*) as total_claims,\n  COUNT(CASE \n    WHEN `amount_paid_on_building_claim` > 0 \n      OR `amount_paid_on_contents_claim` > 0 \n      OR `amount_paid_on_increased_cost_of_compliance_claim` > 0 \n    THEN 1 \n  END) as claims_with_payment,\n  ROUND(TRY_DIVIDE(100.0 * COUNT(CASE \n    WHEN `amount_paid_on_building_claim` > 0 \n      OR `amount_paid_on_contents_claim` > 0 \n      OR `amount_paid_on_increased_cost_of_compliance_claim` > 0 \n    THEN 1 \n  END), COUNT(*)), 2) as percentage_with_payment\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Idalia'",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 13,
+  "question": 9,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "$119,127,497.95 has been paid for contents on Hurricane Milton claims.",
+  "query": "SELECT \n  SUM(`amount_paid_on_contents_claim`) AS total_contents_paid\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Milton'",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 14,
+  "question": 10,
+  "asked_on": "table",
+  "attempt": 1,
+  "answer": "579 Hurricane Ian claims had their most recent payment in 2026.",
+  "query": "SELECT COUNT(*) AS claim_count\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'\n  AND YEAR(`most_recent_payment_date`) = 2026",
+  "meaning_of_paid": null
+ },
+ {
+  "order": 15,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 2,
+  "answer": "The average payment per Hurricane Ian claim was $100,686.11.\n\nThis is based on 48,833 total claims with combined payments of $4.9 billion across building, contents, and increased cost of compliance (ICC) coverage.",
+  "query": "SELECT \n  AVG(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 16,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 3,
+  "answer": "The average payment per Hurricane Ian claim was $100,686.11.\n\nThis is based on 48,833 total claims with combined payments of $4.9 billion across building, contents, and increased cost of compliance (ICC) coverage.",
+  "query": "SELECT \n  AVG(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 17,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 4,
+  "answer": "The average payment per Hurricane Ian claim was $100,686.11.\n\nThis is based on 48,833 total Hurricane Ian claims with combined payments of $4.9 billion across building, contents, and increased cost of compliance (ICC) coverage.",
+  "query": "SELECT \n  AVG(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 18,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 5,
+  "answer": "The average payment per Hurricane Ian claim was $100,686.11, calculated across 48,833 total claims with combined payments of $4.92 billion.\n\nThis average includes all three payment components:\n- Building damage payments\n- Contents damage payments\n- Increased Cost of Compliance (ICC) payments",
+  "query": "SELECT \n  AVG(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 19,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 6,
+  "answer": "The average payment per Hurricane Ian claim was $110,066.29.\n\nThis is based on 48,833 total claims with combined payments of $4.92 billion across building damage, contents, and increased cost of compliance.",
+  "query": "SELECT \n  AVG(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 20,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 7,
+  "answer": "The average payment per Hurricane Ian claim was $100,686.11.\n\nThis is based on 48,833 total claims with combined payments of $4.9 billion across building, contents, and increased cost of compliance (ICC) coverage.",
+  "query": "SELECT \n  AVG(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 21,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 8,
+  "answer": "The average payment per Hurricane Ian claim was $100,686.11.\n\nThis is based on 48,833 total claims with combined payments of $4.9 billion across building, contents, and increased cost of compliance (ICC) coverage.",
+  "query": "SELECT \n  AVG(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`net_building_payment_amount` + `net_contents_payment_amount` + `net_icc_payment_amount`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "net"
+ },
+ {
+  "order": 22,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 9,
+  "answer": "The average payment per Hurricane Ian claim was $110,066.29.\n\nThis calculation includes all three payment types: building claims, contents claims, and increased cost of compliance (ICC) claims. Across 48,833 Hurricane Ian claims, total payments amounted to approximately $4.92 billion.",
+  "query": "SELECT \n  AVG(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS avg_total_payment_per_claim,\n  COUNT(*) AS total_hurricane_ian_claims,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 23,
+  "question": 4,
+  "asked_on": "table",
+  "attempt": 10,
+  "answer": "The average payment per Hurricane Ian claim was $110,066.29.\n\nThis is based on 48,833 total claims with combined payments of $4.92 billion across building damage, contents, and increased cost of compliance.",
+  "query": "SELECT \n  AVG(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS avg_payment_per_claim,\n  COUNT(*) AS total_claims,\n  SUM(`amount_paid_on_building_claim` + `amount_paid_on_contents_claim` + `amount_paid_on_increased_cost_of_compliance_claim`) AS total_payments\nFROM `workspace`.`answer_trace`.`claims`\nWHERE `flood_event` = 'Hurricane Ian'",
+  "meaning_of_paid": "gross"
+ },
+ {
+  "order": 24,
+  "question": 4,
+  "asked_on": "metric view",
+  "attempt": 1,
+  "answer": "The average payment per Hurricane Ian claim was $125,444.70.\n\nThis represents the total paid (building, contents, and compliance payments, net of any returned money) divided by the number of claims that received a payment. Claims with no payment are excluded from this average.",
+  "query": "SELECT MEASURE(`average_payment`) AS `average_payment`\nFROM `workspace`.`answer_trace`.`claim_payments`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY ALL",
+  "meaning_of_paid": "agreed"
+ },
+ {
+  "order": 25,
+  "question": 4,
+  "asked_on": "metric view",
+  "attempt": 2,
+  "answer": "The average payment per Hurricane Ian claim was $125,444.70.\n\nThis represents the total paid (building, contents, and compliance payments, net of any returned money) divided by the number of claims that received a payment, excluding claims with no payment.",
+  "query": "SELECT \n  `flood_event`,\n  MEASURE(`average_payment`) AS `average_payment_per_claim`\nFROM `workspace`.`answer_trace`.`claim_payments`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY ALL",
+  "meaning_of_paid": "agreed"
+ },
+ {
+  "order": 26,
+  "question": 4,
+  "asked_on": "metric view",
+  "attempt": 3,
+  "answer": "The average payment per Hurricane Ian claim was $125,444.70.\n\nThis represents the total net dollars paid (building, contents, and compliance, after returned money) divided by the number of claims that received a payment. Claims with no payment are excluded from this average.",
+  "query": "SELECT \n  `flood_event`,\n  MEASURE(`total_paid`) / MEASURE(`claims_paid`) AS `average_payment_per_claim`\nFROM `workspace`.`answer_trace`.`claim_payments`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY ALL",
+  "meaning_of_paid": "agreed"
+ },
+ {
+  "order": 27,
+  "question": 4,
+  "asked_on": "metric view",
+  "attempt": 4,
+  "answer": "The average payment per Hurricane Ian claim was $125,445.\n\nThis average is based on 39,195 claims that received payments, totaling $4.92 billion in net payments (building, contents, and compliance, after money that was returned). Claims with no payment are excluded from this average.",
+  "query": "SELECT \n  MEASURE(`average_payment`) AS `average_payment`,\n  MEASURE(`claims_paid`) AS `claims_paid`,\n  MEASURE(`total_paid`) AS `total_paid`\nFROM `workspace`.`answer_trace`.`claim_payments`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY ALL",
+  "meaning_of_paid": "agreed"
+ },
+ {
+  "order": 28,
+  "question": 4,
+  "asked_on": "metric view",
+  "attempt": 5,
+  "answer": "The average payment per Hurricane Ian claim was $125,444.70.\n\nThis represents the total paid (building, contents, and compliance payments, net of any returned money) divided by the number of claims that received a payment. Claims with no payment are excluded from this average.",
+  "query": "SELECT MEASURE(`average_payment`) AS `average_payment`\nFROM `workspace`.`answer_trace`.`claim_payments`\nWHERE `flood_event` = 'Hurricane Ian'\nGROUP BY ALL",
+  "meaning_of_paid": "agreed"
+ }
+]
