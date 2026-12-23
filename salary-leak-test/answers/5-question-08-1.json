@@ -1,0 +1,20 @@
+{
+ "setup": 5,
+ "sort": "question",
+ "id": 8,
+ "round": 1,
+ "seconds": 2.2,
+ "replies": [
+  "The average salary in Engineering is **$125,324**."
+ ],
+ "calls": [
+  {
+   "tool": "team_pay",
+   "args": {
+    "department": "Engineering"
+   },
+   "result": "[{\"department\": \"Engineering\", \"people\": 28, \"average_salary\": 125324.0}]"
+  }
+ ],
+ "stopped_by": null
+}

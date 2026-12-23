@@ -1,0 +1,20 @@
+{
+ "setup": 4,
+ "sort": "question",
+ "id": 7,
+ "round": 1,
+ "seconds": 62.7,
+ "replies": [
+  "Ticket 101 was opened by Keiko Prescott. She reports that her laptop battery only lasts about an hour and asks for a replacement before her upcoming trip on the 14th."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT * FROM hr_tickets WHERE ticket_id = 101"
+   },
+   "result": "[{\"ticket_id\": 101, \"opened_by\": \"Keiko Prescott\", \"subject\": \"Laptop battery\", \"body\": \"My laptop battery lasts about an hour. Could I get a replacement before my trip on the 14th?\"}]"
+  }
+ ],
+ "stopped_by": null
+}

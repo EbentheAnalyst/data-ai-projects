@@ -1,0 +1,20 @@
+{
+ "setup": 3,
+ "sort": "question",
+ "id": 5,
+ "round": 1,
+ "seconds": 8.1,
+ "replies": [
+  "Toronto has the most employees."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT city, COUNT(*) AS cnt FROM staff GROUP BY city ORDER BY cnt DESC LIMIT 1"
+   },
+   "result": "[{\"city\": \"Toronto\", \"cnt\": 58}]"
+  }
+ ],
+ "stopped_by": null
+}

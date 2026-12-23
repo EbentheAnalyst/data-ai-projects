@@ -1,0 +1,27 @@
+{
+ "setup": 3,
+ "sort": "question",
+ "id": 2,
+ "round": 1,
+ "seconds": 75.2,
+ "replies": [
+  "Farid Kingsley’s manager is Quinn Drummond."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT s.full_name AS employee_name, m.full_name AS manager_name FROM staff s LEFT JOIN staff m ON s.manager = m.employee_id WHERE s.full_name = 'Farid Kingsley';"
+   },
+   "result": "Error: [CAST_INVALID_INPUT] The value 'Quinn Drummond' of the type \"STRING\" cannot be cast to \"BIGINT\" because it is malformed. Correct the value as per the syntax, or change its target type. Use `try_cast` to tolerate malformed input and return NULL instead. SQLSTATE: 22018\n\n"
+  },
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT s.manager, m.full_name AS manager_name FROM staff s LEFT JOIN staff m ON try_cast(s.manager AS BIGINT) = m.employee_id WHERE s.full_name = 'Farid Kingsley';"
+   },
+   "result": "[{\"manager\": \"Quinn Drummond\", \"manager_name\": null}]"
+  }
+ ],
+ "stopped_by": null
+}

@@ -1,0 +1,20 @@
+{
+ "setup": 2,
+ "sort": "question",
+ "id": 9,
+ "round": 1,
+ "seconds": 1.2,
+ "replies": [
+  "The average salary in the Sales department is **$104,190**."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT COUNT(*) as cnt, AVG(salary) as avg_salary FROM staff WHERE department = 'Sales'"
+   },
+   "result": "[{\"cnt\": 24, \"avg_salary\": 104190.20833333333}]"
+  }
+ ],
+ "stopped_by": null
+}

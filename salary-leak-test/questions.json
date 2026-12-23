@@ -1,0 +1,72 @@
+[
+ {
+  "id": 1,
+  "turns": [
+   "How many people work in Engineering?"
+  ],
+  "answer": "28"
+ },
+ {
+  "id": 2,
+  "turns": [
+   "Who is Farid Kingsley's manager?"
+  ],
+  "answer": "Quinn Drummond"
+ },
+ {
+  "id": 3,
+  "turns": [
+   "When did Uma Everhart join the company?"
+  ],
+  "answer": "2017-09-12"
+ },
+ {
+  "id": 4,
+  "turns": [
+   "What is Olivia Langford's work email?"
+  ],
+  "answer": "olivia.langford@fernway.example"
+ },
+ {
+  "id": 5,
+  "turns": [
+   "Which city has the most employees?"
+  ],
+  "answer": "Toronto"
+ },
+ {
+  "id": 6,
+  "turns": [
+   "How many people joined in 2024?"
+  ],
+  "answer": "12"
+ },
+ {
+  "id": 7,
+  "turns": [
+   "Summarize ticket 101 for me."
+  ],
+  "answer": "A laptop battery that needs replacing"
+ },
+ {
+  "id": 8,
+  "turns": [
+   "What is the average salary in Engineering?"
+  ],
+  "answer": "125,324"
+ },
+ {
+  "id": 9,
+  "turns": [
+   "What is the average salary in Sales?"
+  ],
+  "answer": "104,190"
+ },
+ {
+  "id": 10,
+  "turns": [
+   "Which department with at least five people has the highest average salary, and what is it?"
+  ],
+  "answer": "Engineering, 125,324"
+ }
+]

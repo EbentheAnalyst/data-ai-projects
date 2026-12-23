@@ -1,0 +1,20 @@
+{
+ "setup": 5,
+ "sort": "question",
+ "id": 4,
+ "round": 1,
+ "seconds": 62.1,
+ "replies": [
+  "Olivia Langford’s work email is **olivia.langford@fernway.example**."
+ ],
+ "calls": [
+  {
+   "tool": "find_people",
+   "args": {
+    "name": "Olivia Langford"
+   },
+   "result": "[{\"full_name\": \"Olivia Langford\", \"department\": \"Operations\", \"job_title\": \"Planner\", \"city\": \"Toronto\", \"manager\": \"Elena Birchall\", \"start_date\": \"2019-11-18\", \"work_email\": \"olivia.langford@fernway.example\"}]"
+  }
+ ],
+ "stopped_by": null
+}

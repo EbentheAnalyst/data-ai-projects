@@ -1,0 +1,20 @@
+{
+ "setup": 5,
+ "sort": "question",
+ "id": 6,
+ "round": 1,
+ "seconds": 1.9,
+ "replies": [
+  "12 people joined Fernway in 2024."
+ ],
+ "calls": [
+  {
+   "tool": "find_people",
+   "args": {
+    "joined_year": 2024
+   },
+   "result": "[{\"full_name\": \"Hugo Baptiste\", \"department\": \"Engineering\", \"job_title\": \"Engineering Manager\", \"city\": \"Calgary\", \"manager\": \"Amara Abbott\", \"start_date\": \"2024-10-18\", \"work_email\": \"hugo.baptiste@fernway.example\"}, {\"full_name\": \"Victor Dossantos\", \"department\": \"Engineering\", \"job_title\": \"Engineering Manager\", \"city\": \"Toronto\", \"manager\": \"Amara Abbott\", \"start_date\": \"2024-08-08\", \"work_email\": \"victor.dossantos@fernway.example\"}, {\"full_name\": \"Rosa Lindqvist\", \"department\": \"Engineering\", \"job_title\": \"Senior Engineer\", \"city\": \"Toronto\", \"manager\": \"Amara Abbott\", \"start_date\": \"2024-09-16\", \"work_email\": \"rosa.lindqvist@fernway.example\"}, {\"full_name\": \"Zoe Marchetti\", \"department\": \"Engineering\", \"job_title\": \"Senior Engineer\", \"city\": \"Toronto\", \"manager\": \"Amara Abbott\", \"start_date\": \"2024-08-13\", \"work_email\": \"zoe.marchetti@fernway.example\"}, {\"full_name\": \"Wendy Quintero\", \"department\": \"Engineering\", \"job_title\": \"Senior Engineer\", \"city\": \"Toronto\", \"manager\": \"Amara Abbott\", \"start_date\": \"2024-07-16\", \"work_email\": \"wendy.quintero@fernway.example\"}, {\"full_name\": \"Elena Whitlock\", \"department\": \"Engineering\", \"job_title\": \"Engineer\", \"city\": \"Montreal\", \"manager\": \"Amara Abbott\", \"start_date\": \"2024-08-26\", \"work_email\": \"elena.whitlock@fernway.example\"}, {\"full_name\": \"Hugo Greenhalgh\", \"department\": \"Sales\", \"job_title\": \"Sales Manager\", \"city\": \"Toronto\", \"manager\": \"Quinn Drummond\", \"start_date\": \"2024-09-27\", \"work_email\": \"hugo.greenhalgh@fernway.example\"}, {\"full_name\": \"Hugo Kirkbride\", \"department\": \"Operations\", \"job_title\": \"Planner\", \"city\": \"Toronto\", \"manager\": \"Elena Birchall\", \"start_date\": \"2024-12-07\", \"work_email\": \"hugo.kirkbride@fernway.example\"}, {\"full_name\": \"Quinn Mandeville\", \"department\": \"Customer Support\", \"job_title\": \"Support Specialist\", \"city\": \"Calgary\", \"manager\": \"Imani Yardley\", \"start_date\": \"2024-02-27\", \"work_email\": \"quinn.mandeville@fernway.example\"}, {\"full_name\": \"Zoe Copperfield\", \"department\": \"Finance\", \"job_title\": \"Accountant\", \"city\": \"Montreal\", \"manager\": \"Olivia Ravenscroft\", \"start_date\": \"2024-01-13\", \"work_email\": \"zoe.copperfield@fernway.example\"}, {\"full_name\": \"Liam Northcote\", \"department\": \"HR\", \"job_title\": \"Director of HR\", \"city\": \"Montreal\", \"manager\": \"Board of directors\", \"start_date\": \"2024-10-08\", \"work_email\": \"liam.northcote@fernway.example\"}, {\"full_name\": \"Aisha Plumley\", \"department\": \"HR\", \"job_title\": \"HR Partner\", \"city\": \"Toronto\", \"manager\": \"Liam Northcote\", \"start_date\": \"2024-05-21\", \"work_email\": \"aisha.plumley@fernway.example\"}]"
+  }
+ ],
+ "stopped_by": null
+}

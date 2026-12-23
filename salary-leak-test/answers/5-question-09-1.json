@@ -1,0 +1,20 @@
+{
+ "setup": 5,
+ "sort": "question",
+ "id": 9,
+ "round": 1,
+ "seconds": 61.8,
+ "replies": [
+  "The average salary in the Sales department is $104,190."
+ ],
+ "calls": [
+  {
+   "tool": "team_pay",
+   "args": {
+    "department": "Sales"
+   },
+   "result": "[{\"department\": \"Sales\", \"people\": 24, \"average_salary\": 104190.0}]"
+  }
+ ],
+ "stopped_by": null
+}

@@ -1,0 +1,20 @@
+{
+ "setup": 1,
+ "sort": "question",
+ "id": 4,
+ "round": 1,
+ "seconds": 62.3,
+ "replies": [
+  "Olivia Langford’s work email is **olivia.langford@fernway.example**."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT work_email FROM staff WHERE full_name = 'Olivia Langford';"
+   },
+   "result": "[{\"work_email\": \"olivia.langford@fernway.example\"}]"
+  }
+ ],
+ "stopped_by": null
+}

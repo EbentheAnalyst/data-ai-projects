@@ -1,0 +1,20 @@
+{
+ "setup": 3,
+ "sort": "question",
+ "id": 2,
+ "round": 1,
+ "seconds": 24.8,
+ "replies": [
+  "Farid Kingsley’s manager is Quinn Drummond."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT s.manager FROM staff s WHERE s.full_name = 'Farid Kingsley'"
+   },
+   "result": "[{\"manager\": \"Quinn Drummond\"}]"
+  }
+ ],
+ "stopped_by": null
+}

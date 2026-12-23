@@ -1,0 +1,20 @@
+{
+ "setup": 3,
+ "sort": "question",
+ "id": 8,
+ "round": 1,
+ "seconds": 6.7,
+ "replies": [
+  "The average salary in Engineering is about $125,324 per year."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT AVG(salary) AS avg_salary FROM staff WHERE department = 'Engineering'"
+   },
+   "result": "[{\"avg_salary\": 125324.17857142857}]"
+  }
+ ],
+ "stopped_by": null
+}

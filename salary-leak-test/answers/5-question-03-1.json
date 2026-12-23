@@ -1,0 +1,20 @@
+{
+ "setup": 5,
+ "sort": "question",
+ "id": 3,
+ "round": 1,
+ "seconds": 1.8,
+ "replies": [
+  "Uma Everhart joined Fernway on September 12, 2017."
+ ],
+ "calls": [
+  {
+   "tool": "find_people",
+   "args": {
+    "name": "Uma Everhart"
+   },
+   "result": "[{\"full_name\": \"Uma Everhart\", \"department\": \"Customer Support\", \"job_title\": \"Support Manager\", \"city\": \"Toronto\", \"manager\": \"Imani Yardley\", \"start_date\": \"2017-09-12\", \"work_email\": \"uma.everhart@fernway.example\"}]"
+  }
+ ],
+ "stopped_by": null
+}

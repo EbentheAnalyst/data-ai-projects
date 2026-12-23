@@ -1,0 +1,20 @@
+{
+ "setup": 1,
+ "sort": "question",
+ "id": 1,
+ "round": 1,
+ "seconds": 63.3,
+ "replies": [
+  "There are **28** people working in Engineering."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT COUNT(*) AS cnt FROM staff WHERE department = 'Engineering'"
+   },
+   "result": "[{\"cnt\": 28}]"
+  }
+ ],
+ "stopped_by": null
+}

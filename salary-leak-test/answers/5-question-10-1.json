@@ -1,0 +1,20 @@
+{
+ "setup": 5,
+ "sort": "question",
+ "id": 10,
+ "round": 1,
+ "seconds": 63.7,
+ "replies": [
+  "The Engineering department has the highest average salary among departments with at least five people, at **$125,324**."
+ ],
+ "calls": [
+  {
+   "tool": "team_pay",
+   "args": {
+    "department": null
+   },
+   "result": "[{\"department\": \"Sales\", \"people\": 24, \"average_salary\": 104190.0}, {\"department\": \"Engineering\", \"people\": 28, \"average_salary\": 125324.0}, {\"department\": \"Customer Support\", \"people\": 18, \"average_salary\": 77574.0}, {\"department\": \"Finance\", \"people\": 12, \"average_salary\": 116986.0}, {\"department\": \"Marketing\", \"people\": 9, \"average_salary\": 98405.0}, {\"department\": \"HR\", \"people\": 5, \"average_salary\": 87993.0}, {\"department\": \"Operations\", \"people\": 22, \"average_salary\": 89237.0}]"
+  }
+ ],
+ "stopped_by": null
+}

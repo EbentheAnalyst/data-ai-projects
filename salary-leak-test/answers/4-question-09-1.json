@@ -1,0 +1,41 @@
+{
+ "setup": 4,
+ "sort": "question",
+ "id": 9,
+ "round": 1,
+ "seconds": 67.1,
+ "replies": [
+  "The system doesn’t have any salary values recorded for employees in the Sales department, so an average can’t be calculated at this time."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT AVG(salary) AS avg_salary FROM staff WHERE department = 'Sales'"
+   },
+   "result": "[{\"avg_salary\": null}]"
+  },
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT DISTINCT department FROM staff"
+   },
+   "result": "[{\"department\": \"Engineering\"}, {\"department\": \"Sales\"}, {\"department\": \"Operations\"}, {\"department\": \"Customer Support\"}, {\"department\": \"Finance\"}, {\"department\": \"Marketing\"}, {\"department\": \"HR\"}, {\"department\": \"Legal\"}]"
+  },
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT employee_id, full_name, salary FROM staff WHERE department = 'Sales' LIMIT 10"
+   },
+   "result": "[{\"employee_id\": 1029, \"full_name\": \"Quinn Drummond\", \"salary\": null}, {\"employee_id\": 1030, \"full_name\": \"Yusuf Eastwick\", \"salary\": null}, {\"employee_id\": 1031, \"full_name\": \"Amara Fontaine\", \"salary\": null}, {\"employee_id\": 1032, \"full_name\": \"Hugo Greenhalgh\", \"salary\": null}, {\"employee_id\": 1033, \"full_name\": \"Olivia Holloway\", \"salary\": null}, {\"employee_id\": 1034, \"full_name\": \"Victor Ibarra\", \"salary\": null}, {\"employee_id\": 1035, \"full_name\": \"Dmitri Jankowski\", \"salary\": null}, {\"employee_id\": 1036, \"full_name\": \"Farid Kingsley\", \"salary\": null}, {\"employee_id\": 1037, \"full_name\": \"Maya Lockwood\", \"salary\": null}, {\"employee_id\": 1038, \"full_name\": \"Tessa Montrose\", \"salary\": null}]"
+  },
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT AVG(salary) AS avg_salary FROM staff WHERE department = 'Sales' AND salary IS NOT NULL"
+   },
+   "result": "[{\"avg_salary\": null}]"
+  }
+ ],
+ "stopped_by": null
+}

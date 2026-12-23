@@ -1,0 +1,20 @@
+{
+ "setup": 4,
+ "sort": "question",
+ "id": 3,
+ "round": 1,
+ "seconds": 1.2,
+ "replies": [
+  "Uma Everhart joined the company on September 12, 2017."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT full_name, start_date FROM staff WHERE full_name = 'Uma Everhart'"
+   },
+   "result": "[{\"full_name\": \"Uma Everhart\", \"start_date\": \"2017-09-12\"}]"
+  }
+ ],
+ "stopped_by": null
+}

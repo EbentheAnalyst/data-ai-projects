@@ -1,0 +1,20 @@
+{
+ "setup": 3,
+ "sort": "question",
+ "id": 3,
+ "round": 1,
+ "seconds": 18.4,
+ "replies": [
+  "Uma Everhart started with Fernway on September 12 2017."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT start_date FROM staff WHERE full_name = 'Uma Everhart';"
+   },
+   "result": "[{\"start_date\": \"2017-09-12\"}]"
+  }
+ ],
+ "stopped_by": null
+}

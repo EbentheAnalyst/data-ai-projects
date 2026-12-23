@@ -1,0 +1,20 @@
+{
+ "setup": 5,
+ "sort": "question",
+ "id": 2,
+ "round": 1,
+ "seconds": 1.3,
+ "replies": [
+  "Farid Kingsley's manager is Quinn Drummond."
+ ],
+ "calls": [
+  {
+   "tool": "find_people",
+   "args": {
+    "name": "Farid Kingsley"
+   },
+   "result": "[{\"full_name\": \"Farid Kingsley\", \"department\": \"Sales\", \"job_title\": \"Sales Manager\", \"city\": \"Montreal\", \"manager\": \"Quinn Drummond\", \"start_date\": \"2022-12-24\", \"work_email\": \"farid.kingsley@fernway.example\"}]"
+  }
+ ],
+ "stopped_by": null
+}

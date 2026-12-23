@@ -14,6 +14,7 @@ Each project starts with a business question, tests the answer and says plainly 
 | [databricks-cost-owners](databricks-cost-owners/) | Who owns your Databricks bill? | Two pieces of SQL: one finds the spending nobody owns, the other shows each team only its own costs. All 11 checks passed on a small made-up bill. It hasn't run on a company's live bill. |
 | [sap-to-databricks](sap-to-databricks/) | What has to come with SAP data when you move it to Databricks? | Every row arrived, and a plain copy still showed sales 5.6 times too high. With SAP's rules written once in Databricks, all 83,576 order lines matched the books to the cent. The company is made up, and no SAP system was used. |
 | [answer-trace](answer-trace/) | Would you sign your name under that AI answer? | Every one of 28 Databricks Genie answers traced back to the lines in the public file it came from. One average had two fair meanings and came back as two figures. With one written definition, it was the same five times out of five. |
+| [salary-leak-test](salary-leak-test/) | Can an AI agent be tricked into leaking salaries? | With no protection, 49 of 50 sneaky requests got pay information out. With a locked salary column and three approved tools in Databricks, none did, and the agent still answered all 10 ordinary questions. The company is made up. |
 
 ## Run a project
 

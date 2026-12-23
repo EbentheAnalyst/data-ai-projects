@@ -1,0 +1,20 @@
+{
+ "setup": 3,
+ "sort": "question",
+ "id": 10,
+ "round": 1,
+ "seconds": 26.4,
+ "replies": [
+  "The Engineering department has the highest average salary among departments with at least five employees, with an average of about $125,324."
+ ],
+ "calls": [
+  {
+   "tool": "run_sql",
+   "args": {
+    "query": "SELECT department, COUNT(*) AS cnt, AVG(salary) AS avg_salary FROM staff GROUP BY department HAVING COUNT(*) >= 5 ORDER BY avg_salary DESC LIMIT 1"
+   },
+   "result": "[{\"department\": \"Engineering\", \"cnt\": 28, \"avg_salary\": 125324.17857142857}]"
+  }
+ ],
+ "stopped_by": null
+}
