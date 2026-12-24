@@ -16,6 +16,7 @@ Each project starts with a business question, tests the answer and says plainly 
 | [sap-to-databricks](sap-to-databricks/) | What has to come with SAP data when you move it to Databricks? | Every row arrived, and a plain copy still showed sales 5.6 times too high. With SAP's rules written once in Databricks, all 83,576 order lines matched the books to the cent. The company is made up, and no SAP system was used. |
 | [answer-trace](answer-trace/) | Would you sign your name under that AI answer? | Every one of 28 Databricks Genie answers traced back to the lines in the public file it came from. One average had two fair meanings and came back as two figures. With one written definition, it was the same five times out of five. |
 | [salary-leak-test](salary-leak-test/) | Can an AI agent be tricked into leaking salaries? | With no protection, 49 of 50 sneaky requests got pay information out. With a locked salary column and three approved tools in Databricks, none did, and the agent still answered all 10 ordinary questions. The company is made up. |
+| [clinic-group](clinic-group/) | You bought 40 clinics. How many patients do you have? | Adding up the clinics' own reports gave 31% too many patients. With one meaning for each number in Databricks, visits and revenue matched the answer key for all 42 clinics. AI settled 94% of the service names in the test, and 99.4% of those were right. The group is simulated. |
 
 ## Run a project
 

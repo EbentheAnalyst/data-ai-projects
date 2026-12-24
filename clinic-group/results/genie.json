@@ -1,0 +1,70 @@
+{
+ "asked": "2026-12-24, once each, new conversations",
+ "answers": [
+  {
+   "q": "How many active patients does our clinic group have?",
+   "a": "36,412",
+   "b": "36,412",
+   "ok": true
+  },
+  {
+   "q": "How many visits did our clinic group have in the reporting year?",
+   "a": "84,436",
+   "b": "84,436",
+   "ok": true
+  },
+  {
+   "q": "What was our clinic group's total revenue for the reporting year?",
+   "a": "$11,022,694.50",
+   "b": "$11,022,694.50",
+   "ok": true
+  },
+  {
+   "q": "Which five clinics in our clinic group earn the most per visit?",
+   "a": "30, 35, 32, 13 and 39, in that order",
+   "b": "30, 35, 32, 13, 39, in that order",
+   "ok": true
+  },
+  {
+   "q": "How many visits did our clinic group have in October 2026?",
+   "a": "7,320",
+   "b": "7,320",
+   "ok": true
+  },
+  {
+   "q": "Which service brings in the most revenue for our clinic group, and how much?",
+   "a": "Follow-up visit, $1,462,857.20",
+   "b": "Follow-up visit, $1,462,857.20",
+   "ok": true
+  },
+  {
+   "q": "How much did clinic 12 in our clinic group make from flu shots?",
+   "a": "$2,998.35",
+   "b": "$2,998.35",
+   "ok": true
+  },
+  {
+   "q": "How much revenue did clinics 41 and 42 add to our clinic group?",
+   "a": "$610,026.15",
+   "b": "$610,026.15",
+   "ok": true
+  },
+  {
+   "q": "How many of our clinic group's active patients use more than one clinic?",
+   "a": "1,525",
+   "b": "1,548",
+   "ok": false
+  },
+  {
+   "q": "Which earns less per visit in our clinic group, clinic 27 or clinic 38, and by how much?",
+   "a": "Clinic 27, by $0.19 ($122.21 against $122.40)",
+   "b": "Clinic 27, $122.21 against $122.40, so $0.19 less",
+   "ok": true
+  }
+ ],
+ "again": {
+  "q": "How many of our clinic group's active patients use more than one clinic?",
+  "a": "1,548",
+  "after": "Shared Patients was added to the metric view"
+ }
+}

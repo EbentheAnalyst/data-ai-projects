@@ -1,0 +1,66 @@
+[
+ [
+  "12:03:48",
+  "Land every clinic’s files",
+  "CREATE OR REFRESH STREAMING TABLE visits_raw\nAS SELECT …, data, _metadata.file_name AS source_file\nFROM STREAM read_files('…/landing/visits/', …, singleVariantColumn => 'data')",
+  "378,248 billing lines from 40 clinics",
+  54.6,
+  "One table takes every layout, because each row is kept whole."
+ ],
+ [
+  "12:05:25",
+  "Put the lines in the group’s words",
+  "REFRESH MATERIALIZED VIEW lines",
+  "",
+  6.2,
+  "The same few lines of SQL for every system."
+ ],
+ [
+  "12:06:02",
+  "Ask the AI about 1,489 names",
+  "INSERT INTO ai_matches\nSELECT …, ai_classify(concat('Item: ', item_name, '. Price: $', price, …),\n  '[\"New patient visit\", \"Follow-up visit\", …]', …)\nFROM items",
+  "1,489 answers, each with a score",
+  290.2,
+  "It ran beside the same test with names only."
+ ],
+ [
+  "12:13:47",
+  "Pick up clinics 41 and 42",
+  "REFRESH STREAMING TABLE visits_raw",
+  "21,260 new lines from two new files",
+  5.4,
+  "Only the two new files were read."
+ ],
+ [
+  "12:14:30",
+  "Read the unknown system’s columns",
+  "INSERT INTO column_guesses\nSELECT …, ai_classify(concat('Column name: ', column_name, '. Example values: ', examples), …)",
+  "SvcDay is Date, 0.93\nDisposition is Outcome, 0.85\n…",
+  52.3,
+  "The AI proposed a meaning for each column. A person approved the list."
+ ],
+ [
+  "12:17:00",
+  "Add system E",
+  "INSERT INTO systems VALUES ('E', 'dd-MMM-yyyy', array('Attended'), 'Reversed', …)",
+  "1 row",
+  1.2,
+  "The only thing written for a system nobody had seen before."
+ ],
+ [
+  "12:20:21",
+  "Ask the AI about 75 new names",
+  "INSERT INTO ai_matches\nSELECT … FROM items WHERE clinic IN (41, 42)",
+  "75 answers, 70 above the line",
+  81.8,
+  "The 70 went straight in. Five went to a person."
+ ],
+ [
+  "12:23:11",
+  "Compare with the answer key",
+  "SELECT count(*) AS clinics, sum(int(a.v = b.v AND a.r = b.r)) AS same\nFROM … group_numbers a JOIN … book_lines b USING (clinic)",
+  "clinics 42, same 42",
+  1.4,
+  "Visits and revenue, to the cent."
+ ]
+]

@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-24",
+ "first_40": {
+  "billing_lines": 378248,
+  "patient_files": 69320,
+  "price_items": 1489,
+  "reports_added_up": {
+   "patients": 45149,
+   "visits": 98225,
+   "revenue": 10637292.13
+  },
+  "shared_meanings": {
+   "patients": 34523,
+   "visits": 79978,
+   "revenue": 10412668.35
+  },
+  "patients_in_books": 34522
+ },
+ "all_42": {
+  "active_patients": 36412,
+  "active_patients_in_books": 36410,
+  "visits": 84436,
+  "revenue": 11022694.5,
+  "clinics_matching_books": 42
+ },
+ "ai": {
+  "name_only": 0.946,
+  "name_price_minutes": 0.952,
+  "text_comparison": 0.3,
+  "cut_off": 0.62,
+  "test_items": 1113,
+  "accepted": 1048,
+  "accepted_right": 1042,
+  "to_a_person": 65
+ },
+ "clinics_41_42": {
+  "columns_right": "18 of 18",
+  "codes_right": "5 of 5",
+  "names": 75,
+  "accepted": 70,
+  "accepted_right": 70,
+  "minutes_from_files_to_match": 10
+ },
+ "genie": "9 of 10"
+}

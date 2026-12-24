@@ -1,0 +1,787 @@
+{
+ "datasets": [
+  {
+   "name": "ds_total",
+   "displayName": "The group",
+   "queryLines": [
+    "SELECT MEASURE(`Active Patients`) AS patients, MEASURE(`Visits`) AS visits, MEASURE(`Revenue`) AS revenue, MEASURE(`Revenue per Visit`) AS per_visit FROM group_metrics"
+   ]
+  },
+  {
+   "name": "ds_month",
+   "displayName": "By month",
+   "queryLines": [
+    "SELECT concat('Clinic ', lpad(`Clinic`, 2, '0')) AS clinic, `Month` AS month, MEASURE(`Visits`) AS visits, MEASURE(`Revenue`) AS revenue FROM group_metrics WHERE `Month` >= '2025-12-01' GROUP BY ALL ORDER BY month"
+   ]
+  },
+  {
+   "name": "ds_service",
+   "displayName": "By service",
+   "queryLines": [
+    "SELECT concat('Clinic ', lpad(`Clinic`, 2, '0')) AS clinic, `Service` AS service, MEASURE(`Revenue`) AS revenue FROM group_metrics WHERE `Service` IN (SELECT service FROM billing WHERE day >= '2025-12-01' GROUP BY service ORDER BY sum(revenue) DESC LIMIT 10) GROUP BY ALL"
+   ]
+  },
+  {
+   "name": "ds_why",
+   "displayName": "Why clinics differ",
+   "queryLines": [
+    "SELECT concat('Clinic ', lpad(clinic, 2, '0')) AS clinic, revenue_per_visit, stack(3, 'Services per visit', from_services_per_visit, 'Mix of services', from_mix, 'Prices', from_prices) AS (cause, dollars) FROM why_clinics_differ"
+   ]
+  },
+  {
+   "name": "ds_clinic",
+   "displayName": "Clinics",
+   "queryLines": [
+    "SELECT concat('Clinic ', lpad(clinic, 2, '0')) AS clinic, visits, revenue, revenue_per_visit, gap, from_services_per_visit, from_mix, from_prices FROM why_clinics_differ ORDER BY revenue_per_visit DESC"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "name": "leaders",
+   "displayName": "Leaders' view",
+   "pageType": "PAGE_TYPE_CANVAS",
+   "layoutVersion": "GRID_V1",
+   "layout": [
+    {
+     "widget": {
+      "name": "head",
+      "multilineTextboxSpec": {
+       "lines": [
+        "# One group, 42 clinics, one meaning for each number\n",
+        "\n",
+        "Visits and revenue cover December 1, 2025 to November 30, 2026. Active patients were seen in the 18 months to November 30, 2026, and each is counted once. Simulated data. The four numbers at the top always show the whole group. Everything below them follows the clinic filter."
+       ]
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 2
+     }
+    },
+    {
+     "widget": {
+      "name": "patients",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_total",
+         "fields": [
+          {
+           "name": "v",
+           "expression": "`patients`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "v",
+         "displayName": "Active patients",
+         "format": {
+          "type": "number",
+          "abbreviation": "compact",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 2
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Active patients",
+        "showDescription": true,
+        "description": "Each person counted once"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 2,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "visits",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_total",
+         "fields": [
+          {
+           "name": "v",
+           "expression": "`visits`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "v",
+         "displayName": "Visits",
+         "format": {
+          "type": "number",
+          "abbreviation": "compact",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 2
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Visits",
+        "showDescription": true,
+        "description": "Full year. One person, one clinic, one day"
+       }
+      }
+     },
+     "position": {
+      "x": 3,
+      "y": 2,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "revenue",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_total",
+         "fields": [
+          {
+           "name": "v",
+           "expression": "`revenue`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "v",
+         "displayName": "Revenue",
+         "format": {
+          "type": "number-currency",
+          "currencyCode": "CAD",
+          "abbreviation": "compact",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 2
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Revenue",
+        "showDescription": true,
+        "description": "Full year, after discounts, before tax"
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 2,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "pervisit",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_total",
+         "fields": [
+          {
+           "name": "v",
+           "expression": "`per_visit`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "counter",
+       "encodings": {
+        "value": {
+         "fieldName": "v",
+         "displayName": "Revenue per visit",
+         "format": {
+          "type": "number-currency",
+          "currencyCode": "CAD",
+          "abbreviation": "compact",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 2
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Revenue per visit",
+        "showDescription": true,
+        "description": "Compares clinics of any size"
+       }
+      }
+     },
+     "position": {
+      "x": 9,
+      "y": 2,
+      "width": 3,
+      "height": 3
+     }
+    },
+    {
+     "widget": {
+      "name": "why",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_why",
+         "fields": [
+          {
+           "name": "clinic",
+           "expression": "`clinic`"
+          },
+          {
+           "name": "cause",
+           "expression": "`cause`"
+          },
+          {
+           "name": "sum(dollars)",
+           "expression": "SUM(`dollars`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "clinic",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "y-reversed"
+          }
+         },
+         "displayName": "Clinic"
+        },
+        "y": {
+         "fieldName": "sum(dollars)",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Dollars per visit",
+         "format": {
+          "type": "number-currency",
+          "currencyCode": "CAD",
+          "abbreviation": "compact",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 0
+          }
+         }
+        },
+        "color": {
+         "fieldName": "cause",
+         "displayName": "Cause",
+         "scale": {
+          "type": "categorical",
+          "mappings": [
+           {
+            "value": "Prices",
+            "color": "#FF6B45"
+           },
+           {
+            "value": "Mix of services",
+            "color": "#2E8FA6"
+           },
+           {
+            "value": "Services per visit",
+            "color": "#E9B44C"
+           }
+          ]
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Why each clinic earns more or less per visit than the group",
+        "showDescription": true,
+        "description": "Best clinic on the left. Above zero adds to what a clinic earns per visit, below zero takes away. Mix means whether patients come for higher-priced or lower-priced services."
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 5,
+      "width": 12,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "months",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_month",
+         "fields": [
+          {
+           "name": "monthly(month)",
+           "expression": "DATE_TRUNC(\"MONTH\", `month`)"
+          },
+          {
+           "name": "sum(revenue)",
+           "expression": "SUM(`revenue`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "x": {
+         "fieldName": "monthly(month)",
+         "scale": {
+          "type": "temporal"
+         },
+         "displayName": "Month"
+        },
+        "y": {
+         "fieldName": "sum(revenue)",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Revenue",
+         "format": {
+          "type": "number-currency",
+          "currencyCode": "CAD",
+          "abbreviation": "compact",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 2
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Revenue by month"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 11,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "services",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_service",
+         "fields": [
+          {
+           "name": "service",
+           "expression": "`service`"
+          },
+          {
+           "name": "sum(revenue)",
+           "expression": "SUM(`revenue`)"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "version": 3,
+       "widgetType": "bar",
+       "encodings": {
+        "y": {
+         "fieldName": "service",
+         "scale": {
+          "type": "categorical",
+          "sort": {
+           "by": "x-reversed"
+          }
+         },
+         "displayName": "Service"
+        },
+        "x": {
+         "fieldName": "sum(revenue)",
+         "scale": {
+          "type": "quantitative"
+         },
+         "displayName": "Revenue",
+         "format": {
+          "type": "number-currency",
+          "currencyCode": "CAD",
+          "abbreviation": "compact",
+          "decimalPlaces": {
+           "type": "exact",
+           "places": 2
+          }
+         }
+        }
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "The ten services that bring in the most"
+       }
+      }
+     },
+     "position": {
+      "x": 6,
+      "y": 11,
+      "width": 6,
+      "height": 6
+     }
+    },
+    {
+     "widget": {
+      "name": "clinics",
+      "queries": [
+       {
+        "name": "main_query",
+        "query": {
+         "datasetName": "ds_clinic",
+         "fields": [
+          {
+           "name": "clinic",
+           "expression": "`clinic`"
+          },
+          {
+           "name": "visits",
+           "expression": "`visits`"
+          },
+          {
+           "name": "revenue",
+           "expression": "`revenue`"
+          },
+          {
+           "name": "revenue_per_visit",
+           "expression": "`revenue_per_visit`"
+          },
+          {
+           "name": "gap",
+           "expression": "`gap`"
+          },
+          {
+           "name": "from_services_per_visit",
+           "expression": "`from_services_per_visit`"
+          },
+          {
+           "name": "from_mix",
+           "expression": "`from_mix`"
+          },
+          {
+           "name": "from_prices",
+           "expression": "`from_prices`"
+          }
+         ],
+         "disaggregated": true
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "table",
+       "encodings": {
+        "columns": [
+         {
+          "fieldName": "clinic",
+          "displayName": "Clinic"
+         },
+         {
+          "fieldName": "visits",
+          "displayName": "Visits",
+          "format": {
+           "type": "number",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 0
+           }
+          }
+         },
+         {
+          "fieldName": "revenue",
+          "displayName": "Revenue",
+          "format": {
+           "type": "number-currency",
+           "currencyCode": "CAD",
+           "abbreviation": "compact",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 2
+           }
+          }
+         },
+         {
+          "fieldName": "revenue_per_visit",
+          "displayName": "Per visit",
+          "format": {
+           "type": "number-currency",
+           "currencyCode": "CAD",
+           "abbreviation": "compact",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 2
+           }
+          }
+         },
+         {
+          "fieldName": "gap",
+          "displayName": "Against the group",
+          "format": {
+           "type": "number-currency",
+           "currencyCode": "CAD",
+           "abbreviation": "compact",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 2
+           }
+          }
+         },
+         {
+          "fieldName": "from_services_per_visit",
+          "displayName": "Services per visit",
+          "format": {
+           "type": "number-currency",
+           "currencyCode": "CAD",
+           "abbreviation": "compact",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 2
+           }
+          }
+         },
+         {
+          "fieldName": "from_mix",
+          "displayName": "Mix of services",
+          "format": {
+           "type": "number-currency",
+           "currencyCode": "CAD",
+           "abbreviation": "compact",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 2
+           }
+          }
+         },
+         {
+          "fieldName": "from_prices",
+          "displayName": "Prices",
+          "format": {
+           "type": "number-currency",
+           "currencyCode": "CAD",
+           "abbreviation": "compact",
+           "decimalPlaces": {
+            "type": "exact",
+            "places": 2
+           }
+          }
+         }
+        ]
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Every clinic, best first"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 17,
+      "width": 12,
+      "height": 8
+     }
+    }
+   ]
+  },
+  {
+   "name": "filters",
+   "displayName": "Filters",
+   "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+   "layoutVersion": "GRID_V1",
+   "layout": [
+    {
+     "widget": {
+      "name": "pick-clinic",
+      "queries": [
+       {
+        "name": "ds_month",
+        "query": {
+         "datasetName": "ds_month",
+         "fields": [
+          {
+           "name": "clinic",
+           "expression": "`clinic`"
+          }
+         ],
+         "disaggregated": false
+        }
+       },
+       {
+        "name": "ds_service",
+        "query": {
+         "datasetName": "ds_service",
+         "fields": [
+          {
+           "name": "clinic",
+           "expression": "`clinic`"
+          }
+         ],
+         "disaggregated": false
+        }
+       },
+       {
+        "name": "ds_clinic",
+        "query": {
+         "datasetName": "ds_clinic",
+         "fields": [
+          {
+           "name": "clinic",
+           "expression": "`clinic`"
+          }
+         ],
+         "disaggregated": false
+        }
+       },
+       {
+        "name": "ds_why",
+        "query": {
+         "datasetName": "ds_why",
+         "fields": [
+          {
+           "name": "clinic",
+           "expression": "`clinic`"
+          }
+         ],
+         "disaggregated": false
+        }
+       }
+      ],
+      "spec": {
+       "version": 2,
+       "widgetType": "filter-multi-select",
+       "encodings": {
+        "fields": [
+         {
+          "fieldName": "clinic",
+          "queryName": "ds_month",
+          "displayName": "Clinic"
+         },
+         {
+          "fieldName": "clinic",
+          "queryName": "ds_service",
+          "displayName": "Clinic"
+         },
+         {
+          "fieldName": "clinic",
+          "queryName": "ds_clinic",
+          "displayName": "Clinic"
+         },
+         {
+          "fieldName": "clinic",
+          "queryName": "ds_why",
+          "displayName": "Clinic"
+         }
+        ]
+       },
+       "frame": {
+        "showTitle": true,
+        "title": "Clinic"
+       }
+      }
+     },
+     "position": {
+      "x": 0,
+      "y": 0,
+      "width": 4,
+      "height": 2
+     }
+    }
+   ]
+  }
+ ],
+ "uiSettings": {
+  "theme": {
+   "canvasBackgroundColor": {
+    "light": "#F4F7F8",
+    "dark": "#0B2A33"
+   },
+   "widgetBackgroundColor": {
+    "light": "#FFFFFF",
+    "dark": "#0F3E4B"
+   },
+   "widgetBorderColor": {
+    "light": "#FFFFFF",
+    "dark": "#0F3E4B"
+   },
+   "fontColor": {
+    "light": "#10262D",
+    "dark": "#E8F1F3"
+   },
+   "selectionColor": {
+    "light": "#0F4350",
+    "dark": "#A9DBE6"
+   },
+   "visualizationColors": [
+    "#0F6E84",
+    "#FF6B45",
+    "#E9B44C",
+    "#8F7BCC",
+    "#66A86F"
+   ],
+   "widgetHeaderAlignment": "LEFT"
+  }
+ }
+}

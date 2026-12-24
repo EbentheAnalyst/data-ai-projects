@@ -1,0 +1,12 @@
+[
+ ["How many active patients does our clinic group have?", "36,412"],
+ ["How many visits did our clinic group have in the reporting year?", "84,436"],
+ ["What was our clinic group's total revenue for the reporting year?", "$11,022,694.50"],
+ ["Which five clinics in our clinic group earn the most per visit?", "30, 35, 32, 13, 39, in that order"],
+ ["How many visits did our clinic group have in October 2026?", "7,320"],
+ ["Which service brings in the most revenue for our clinic group, and how much?", "Follow-up visit, $1,462,857.20"],
+ ["How much did clinic 12 in our clinic group make from flu shots?", "$2,998.35"],
+ ["How much revenue did clinics 41 and 42 add to our clinic group?", "$610,026.15"],
+ ["How many of our clinic group's active patients use more than one clinic?", "1,548"],
+ ["Which earns less per visit in our clinic group, clinic 27 or clinic 38, and by how much?", "Clinic 27, $122.21 against $122.40, so $0.19 less"]
+]
