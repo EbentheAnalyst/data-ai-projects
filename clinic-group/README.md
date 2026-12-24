@@ -1,8 +1,8 @@
 # You bought 40 clinics. How many patients do you have?
 
-A simulated group of health clinics, brought together in Databricks. Each clinic keeps its own system, codes and meaning of "patient". The project shows how far off the added-up reports are, lets AI match the clinics' service names and checks everything against an answer key.
+A benchmark group of health clinics, brought together in Databricks. Each clinic keeps its own system, codes and meaning of "patient". The project shows how far off the added-up reports are, lets AI match the clinics' service names and checks everything against an answer key.
 
-**The group, its clinics and its patients are invented.** No real clinic or patient data is used.
+**The group was built for this test, with a full answer key.** No real clinic or patient data is used.
 
 ## Result
 

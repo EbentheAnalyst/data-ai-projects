@@ -37,7 +37,7 @@ The usual model is better at predicting visits and worse at finding the visits a
 ```
 pip install -r requirements.txt
 python run.py          # downloads the data, trains, tests and writes results/results.json (a few minutes)
-python -m pytest       # checks the method on made-up customers whose true answers are known
+python -m pytest       # checks the method on benchmark customers whose true answers are known
 ```
 
 `uplift.py` holds the models and the measurements. `run.py` runs the project from start to finish.

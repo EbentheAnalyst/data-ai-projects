@@ -8,8 +8,8 @@ Two pieces of SQL that put a name beside every dollar of Databricks spending. Th
 - `sql/2_cost_owners.sql`: a table that matches each owner to a group
 - `sql/3_team_costs.sql`: the view, filtered by the reader's group
 - `sql/4_grants.sql`: the access a team needs
-- `test/made_up_bill.sql`: 11 made-up bill lines and 5 made-up prices
-- `test/make_test.py`: points the queries at the made-up bill and writes `test/run_in_databricks.sql`
+- `test/made_up_bill.sql`: 11 test bill lines and 5 test prices
+- `test/make_test.py`: points the queries at the test bill and writes `test/run_in_databricks.sql`
 - `results/results.json`: what the test returned
 
 ## Use it

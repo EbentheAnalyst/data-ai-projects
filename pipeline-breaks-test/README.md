@@ -1,6 +1,6 @@
 # I broke my data pipeline 20 times. Could AI fix it?
 
-A small, made-up shop has a three-step Databricks pipeline: ingest, clean, report. This test breaks it in 20 ways, asks Genie One to find and fix each break, runs Genie's code, and compares the report with the right answer.
+A small test shop has a three-step Databricks pipeline: ingest, clean, report. This test breaks it in 20 ways, asks Genie One to find and fix each break, runs Genie's code, and compares the report with the right answer.
 
 | | Cause found | Fixed |
 |---|---|---|
@@ -25,4 +25,4 @@ Four healthy days were called broken in the first round. With the checks, none o
 
 `python score.py` and `python -m pytest` work on any computer. The rest needs a Databricks notebook with Unity Catalog and the Genie One API (Beta). It creates one schema for each shop in the catalog `workspace`. Read Genie's code before you run it.
 
-Tested on December 23, 2026, in a Databricks Free Edition workspace. All data is made up.
+Tested on December 23, 2026, in a Databricks Free Edition workspace. All data was built for the test.

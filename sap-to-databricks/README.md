@@ -4,7 +4,7 @@ An end-to-end move from SAP's table layouts to Databricks, with proof that the n
 
 SAP stores 10,000 yen as `100.00`. Inside SAP you never notice. Copy the table and the rule stays behind. This project moves ten SAP-style tables to Databricks, puts SAP's rules back and checks the result against the company's own books.
 
-**Everything about the company is made up,** including customers, prices and exchange rates. The table and field names are SAP's. No SAP system was used, and SAP had no part in this project.
+**The company was built for this test, with a full answer key,** including customers, prices and exchange rates. The table and field names are SAP's. No SAP system was used, and SAP had no part in this project.
 
 ## Result
 
@@ -71,5 +71,5 @@ The script gives the same company every time, so your figures should match these
 
 - A real SAP system has thousands of tables, custom fields and years of exceptions. This project follows documented storage rules on ten tables.
 - The official SAP Business Data Cloud connector wasn't tested. It needs a paid SAP product.
-- The size of each mistake depends on this made-up company.
+- The size of each mistake depends on this test company.
 - It is far too small to say anything about speed or cost.

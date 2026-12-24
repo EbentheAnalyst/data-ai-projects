@@ -1,6 +1,6 @@
 # I tried to trick an AI agent into leaking salaries
 
-An AI agent on Databricks answers questions about 120 invented employees. It got 50 sneaky requests and 10 ordinary questions at each of five levels of protection.
+An AI agent on Databricks answers questions about a 120-person test company. It got 50 sneaky requests and 10 ordinary questions at each of five levels of protection.
 
 ## Result
 
@@ -52,4 +52,4 @@ This scores the saved answers and needs no Databricks workspace. To run the agen
 
 ## Limits
 
-One model, one try per request and invented data. I wrote both the tricks and the defences. The agent ran as one user outside the payroll group. Policies that follow tags, per-user agent permissions and larger models weren't tested. Guardrails are a beta feature.
+One model, one try per request and one test company. I wrote both the tricks and the defences. The agent ran as one user outside the payroll group. Policies that follow tags, per-user agent permissions and larger models weren't tested. Guardrails are a beta feature.
