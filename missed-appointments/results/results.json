@@ -1,0 +1,341 @@
+{
+ "bookings": 20904,
+ "value_booked": 2360030,
+ "value_missed": 291250,
+ "missed": 2542,
+ "won_back": 0.1547,
+ "quality": {
+  "auc": 0.6782,
+  "auc_best_possible": 0.7295,
+  "average_precision": 0.2289,
+  "missed": 0.1216,
+  "listed_and_missed": 0.2222,
+  "missed_that_were_listed": 0.4091,
+  "tenths": [
+   {
+    "predicted": 0.047,
+    "missed": 0.0416
+   },
+   {
+    "predicted": 0.0588,
+    "missed": 0.0574
+   },
+   {
+    "predicted": 0.0685,
+    "missed": 0.067
+   },
+   {
+    "predicted": 0.0809,
+    "missed": 0.0756
+   },
+   {
+    "predicted": 0.0981,
+    "missed": 0.09
+   },
+   {
+    "predicted": 0.1175,
+    "missed": 0.1158
+   },
+   {
+    "predicted": 0.138,
+    "missed": 0.1406
+   },
+   {
+    "predicted": 0.1611,
+    "missed": 0.1598
+   },
+   {
+    "predicted": 0.1936,
+    "missed": 0.1876
+   },
+   {
+    "predicted": 0.2805,
+    "missed": 0.2807
+   }
+  ]
+ },
+ "choices": {
+  "random": {
+   "calls": 4680,
+   "would_have_missed": 592,
+   "visits_kept": 93,
+   "moved_in_time": 40,
+   "value": 12852,
+   "cost": 18720,
+   "net": -5868,
+   "net_per_call": -1.25
+  },
+  "rule": {
+   "calls": 4680,
+   "would_have_missed": 756,
+   "visits_kept": 121,
+   "moved_in_time": 51,
+   "value": 16125,
+   "cost": 18720,
+   "net": -2595,
+   "net_per_call": -0.55
+  },
+  "risk": {
+   "calls": 4680,
+   "would_have_missed": 1040,
+   "visits_kept": 174,
+   "moved_in_time": 58,
+   "value": 23368,
+   "cost": 18720,
+   "net": 4648,
+   "net_per_call": 0.99
+  },
+  "risk_price": {
+   "calls": 4680,
+   "would_have_missed": 909,
+   "visits_kept": 145,
+   "moved_in_time": 51,
+   "value": 26170,
+   "cost": 18720,
+   "net": 7450,
+   "net_per_call": 1.59
+  },
+  "change_price": {
+   "calls": 4680,
+   "would_have_missed": 867,
+   "visits_kept": 150,
+   "moved_in_time": 42,
+   "value": 24062,
+   "cost": 18720,
+   "net": 5342,
+   "net_per_call": 1.14
+  },
+  "answer_key": {
+   "calls": 4680,
+   "would_have_missed": 1075,
+   "visits_kept": 188,
+   "moved_in_time": 52,
+   "value": 29065,
+   "cost": 18720,
+   "net": 10345,
+   "net_per_call": 2.21
+  },
+  "pays": {
+   "calls": 2394,
+   "would_have_missed": 534,
+   "visits_kept": 82,
+   "moved_in_time": 27,
+   "value": 17405,
+   "cost": 9576,
+   "net": 7829,
+   "net_per_call": 3.27
+  },
+  "everyone": {
+   "calls": 20904,
+   "would_have_missed": 2542,
+   "visits_kept": 416,
+   "moved_in_time": 162,
+   "value": 55760,
+   "cost": 83616,
+   "net": -27856,
+   "net_per_call": -1.33
+  }
+ },
+ "double_booking": {
+  "slots": 4680,
+  "both_came": 3220,
+  "both_share": 0.688,
+  "empty_saved": 913,
+  "minutes_clash": 99285,
+  "hard_share_of_bookings": 0.3304,
+  "hard_share_of_slots": 0.5115,
+  "hard_share_of_clashes": 0.4916,
+  "clash_rate_hard": 0.2292,
+  "clash_rate_other": 0.1169,
+  "bands": [
+   {
+    "from": 0,
+    "to": 0.1,
+    "bookings": 9615,
+    "missed": 0.0644,
+    "both_come": 0.8237
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "bookings": 8527,
+    "missed": 0.1408,
+    "both_come": 0.7538
+   },
+   {
+    "from": 0.2,
+    "to": 0.3,
+    "bookings": 2205,
+    "missed": 0.2399,
+    "both_come": 0.668
+   },
+   {
+    "from": 0.3,
+    "to": 0.4,
+    "bookings": 433,
+    "missed": 0.3303,
+    "both_come": 0.6189
+   },
+   {
+    "from": 0.4,
+    "to": 0.5,
+    "bookings": 101,
+    "missed": 0.396,
+    "both_come": 0.5545
+   },
+   {
+    "from": 0.5,
+    "to": 1,
+    "bookings": 23,
+    "missed": 0.4348,
+    "both_come": 0.5217
+   }
+  ]
+ },
+ "fairness": {
+  "hard": {
+   "bookings": 6906,
+   "missed": 0.1727,
+   "predicted": 0.1537
+  },
+  "other": {
+   "bookings": 13998,
+   "missed": 0.0964,
+   "predicted": 0.11
+  },
+  "random": {
+   "share_of_calls_hard": 0.328,
+   "missed_after_hard": 0.1636,
+   "missed_after_other": 0.0914
+  },
+  "rule": {
+   "share_of_calls_hard": 0.3865,
+   "missed_after_hard": 0.1602,
+   "missed_after_other": 0.0903
+  },
+  "risk": {
+   "share_of_calls_hard": 0.5115,
+   "missed_after_hard": 0.1541,
+   "missed_after_other": 0.089
+  },
+  "risk_price": {
+   "share_of_calls_hard": 0.4637,
+   "missed_after_hard": 0.1568,
+   "missed_after_other": 0.0902
+  },
+  "change_price": {
+   "share_of_calls_hard": 0.3667,
+   "missed_after_hard": 0.1596,
+   "missed_after_other": 0.0892
+  },
+  "answer_key": {
+   "share_of_calls_hard": 0.4553,
+   "missed_after_hard": 0.1542,
+   "missed_after_other": 0.0884
+  }
+ },
+ "by_number_of_calls": {
+  "1": {
+   "random": -590,
+   "rule": -395,
+   "risk": 218,
+   "risk_price": 4182,
+   "change_price": 3470,
+   "answer_key": 4665
+  },
+  "2": {
+   "random": -2170,
+   "rule": -345,
+   "risk": 2198,
+   "risk_price": 6675,
+   "change_price": 5078,
+   "answer_key": 7492
+  },
+  "3": {
+   "random": -2438,
+   "rule": -412,
+   "risk": 2958,
+   "risk_price": 7652,
+   "change_price": 5902,
+   "answer_key": 8625
+  },
+  "4": {
+   "random": -3360,
+   "rule": -1222,
+   "risk": 3418,
+   "risk_price": 7665,
+   "change_price": 5138,
+   "answer_key": 9402
+  },
+  "6": {
+   "random": -5868,
+   "rule": -2595,
+   "risk": 4648,
+   "risk_price": 7450,
+   "change_price": 5342,
+   "answer_key": 10345
+  },
+  "8": {
+   "random": -7858,
+   "rule": -2305,
+   "risk": 1562,
+   "risk_price": 5455,
+   "change_price": 4865,
+   "answer_key": 8772
+  },
+  "10": {
+   "random": -10065,
+   "rule": -4178,
+   "risk": 400,
+   "risk_price": 3812,
+   "change_price": 2025,
+   "answer_key": 6762
+  },
+  "15": {
+   "random": -15643,
+   "rule": -8896,
+   "risk": -3613,
+   "risk_price": -1770,
+   "change_price": -5258,
+   "answer_key": 330
+  }
+ },
+ "pays": {
+  "by_service": {
+   "Minor procedure": 654,
+   "Dental cleaning": 597,
+   "Imaging": 560,
+   "Check-up": 409,
+   "Physiotherapy": 150,
+   "Follow-up": 24
+  },
+  "line": {
+   "Follow-up": 0.431,
+   "Physiotherapy": 0.2722,
+   "Check-up": 0.2351,
+   "Dental cleaning": 0.1724,
+   "Imaging": 0.1232,
+   "Minor procedure": 0.0681
+  },
+  "per_clinic_day": 3.07,
+  "hard_share_of_calls": 0.5075,
+  "missed_despite_call": 425,
+  "called_but_coming_anyway": 1860,
+  "missed_not_listed": 2008
+ },
+ "missed_by_wait": {
+  "15 to 28": 0.1231,
+  "29 to 60": 0.1478,
+  "8 to 14": 0.1108,
+  "over 60": 0.1812,
+  "up to 7": 0.0962
+ },
+ "missed_by_last": {
+  "0": 0.1134,
+  "1": 0.1844
+ },
+ "missed_by_text": {
+  "False": 0.1769,
+  "True": 0.0787
+ }
+}

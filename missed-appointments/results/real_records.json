@@ -1,0 +1,38 @@
+{
+ "appointments": 49593,
+ "from": "2016-06-20",
+ "to": "2022-02-25",
+ "missed": 4832,
+ "missed_rate": 0.0974,
+ "missed_by_year": {
+  "2016": 0.0399,
+  "2017": 0.0826,
+  "2018": 0.0802,
+  "2019": 0.123,
+  "2020": 0.1394,
+  "2021": 0.1511,
+  "2022": 0.172
+ },
+ "with_a_note": 1677,
+ "kinds": {
+  "health": 837,
+  "transport": 308,
+  "moved": 178,
+  "other": 149,
+  "other_plans": 128,
+  "cancelled_by_clinic": 77
+ },
+ "kinds_counted_once": {
+  "notes": 1036,
+  "health": 0.4768,
+  "transport": 0.1815,
+  "other": 0.1129,
+  "moved": 0.1071,
+  "other_plans": 0.082,
+  "cancelled_by_clinic": 0.0396
+ },
+ "say_forgot": 0,
+ "missed_rain": 0.102,
+ "missed_no_rain": 0.0956,
+ "model_2019_auc": 0.5042
+}
